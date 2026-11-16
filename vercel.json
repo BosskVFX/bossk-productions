@@ -4,6 +4,21 @@
       "source": "/solar-spec",
       "destination": "/solar-q26",
       "permanent": false
+    },
+    {
+      "source": "/ep1",
+      "destination": "https://f.io/3LlAexdF",
+      "permanent": false
+    },
+    {
+      "source": "/ep2",
+      "destination": "https://f.io/pHuYH1Nb",
+      "permanent": false
+    },
+    {
+      "source": "/ep3",
+      "destination": "https://f.io/bR2TQ536",
+      "permanent": false
     }
   ],
   "rewrites": [
