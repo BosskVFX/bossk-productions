@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0806">
+<title>Kickboxer: The Ninth Limb</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0806; --panel:#15100c; --ink:#f1e6d4; --dim:#9c8f7c; --oxblood:#7a1f1a; --gold:#d9a441; --line:rgba(241,230,212,.12);
+    --display:"Oswald","Yu Gothic","Meiryo","Microsoft YaHei","PingFang SC",sans-serif;
+    --body:"Segoe UI",system-ui,"Yu Gothic","Meiryo","Microsoft YaHei","PingFang SC",sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--bg); color:var(--ink); font-family:var(--body); min-height:100%; }
+  body { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:18px 24px 14px; border-bottom:1px solid var(--line); }
+  h1 { font-family:var(--display); font-weight:700; font-size:clamp(20px,3.2vw,30px); letter-spacing:.06em; text-transform:uppercase; line-height:1.1; }
+  h1 span { color:var(--gold); }
+  header a { color:var(--dim); font-family:var(--display); font-size:13px; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; white-space:nowrap; }
+  header a:hover { color:var(--ink); }
+
+  main { display:grid; grid-template-columns:minmax(0,auto) minmax(300px,420px); grid-template-areas:"stage lang" "stage eps"; grid-template-rows:auto 1fr; gap:22px 32px; justify-content:center; padding:24px; max-width:1100px; margin:0 auto; }
+  .stage { grid-area:stage; width:min(100%, calc((100vh - 190px) * 9 / 16)); min-width:300px; }
+  aside { grid-area:eps; }
+  .frame { position:relative; aspect-ratio:9/16; background:#000; border-radius:10px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+  video { width:100%; height:100%; display:block; background:#000; }
+  .next { position:absolute; left:12px; right:12px; bottom:64px; display:none; }
+  .next.on { display:block; }
+  .next button { width:100%; padding:14px; border:0; border-radius:8px; background:var(--gold); color:#1a1208; font-family:var(--display); font-weight:700; font-size:17px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+
+  /* language switch: the one control that must be obvious */
+  .lang { grid-area:lang; align-self:start; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .lang .label { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+  .lang .label svg { width:18px; height:18px; flex:none; }
+  .lang .opts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .lang button { min-height:54px; padding:8px 4px; border:1.5px solid var(--line); border-radius:8px; background:transparent; color:var(--ink); cursor:pointer;
+    font-family:var(--display); font-size:17px; font-weight:500; line-height:1.15; transition:background .15s,border-color .15s; }
+  .lang button small { display:block; font-size:11px; font-weight:400; letter-spacing:.1em; color:var(--dim); text-transform:uppercase; margin-top:2px; }
+  .lang button:hover { border-color:var(--gold); }
+  .lang button[aria-pressed="true"] { background:var(--gold); border-color:var(--gold); color:#1a1208; font-weight:700; }
+  .lang button[aria-pressed="true"] small { color:#4a3610; }
+  .lang button:focus-visible, .eps button:focus-visible, .next button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+
+  .now { margin-top:14px; }
+  .now .n { font-family:var(--display); font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+  .now .t { font-family:var(--display); font-size:24px; font-weight:500; line-height:1.2; margin-top:2px; }
+
+  aside h2 { font-family:var(--display); font-size:13px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); margin-bottom:10px; }
+  .eps { list-style:none; display:grid; gap:8px; }
+  .eps button { width:100%; display:grid; grid-template-columns:54px 1fr; gap:12px; align-items:center; text-align:left; padding:8px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--ink); cursor:pointer; }
+  .eps button:hover { border-color:var(--gold); }
+  .eps img { width:54px; aspect-ratio:9/16; object-fit:cover; border-radius:4px; background:#000; display:block; }
+  .eps .n { font-family:var(--display); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); }
+  .eps .t { font-family:var(--display); font-size:17px; font-weight:500; line-height:1.25; margin-top:2px; }
+  .eps button[aria-current="true"] { background:var(--panel); border-color:var(--oxblood); box-shadow:inset 3px 0 0 var(--gold); }
+  .eps button[aria-current="true"] .n { color:var(--gold); }
+  footer { padding:20px 24px 28px; color:var(--dim); font-size:12px; text-align:center; }
+
+  @media (max-width: 820px) {
+    header { padding:14px 16px 12px; }
+    main { grid-template-columns:1fr; grid-template-areas:"lang" "stage" "eps"; grid-template-rows:auto; gap:16px; padding:14px 16px 16px; }
+    .stage { width:min(100%, calc((100vh - 250px) * 9 / 16)); margin:0 auto; }
+    .lang { padding:10px; }
+    .lang .label { margin-bottom:8px; }
+    .lang button { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kickboxer: <span>The Ninth Limb</span></h1>
+  <a href="/">Bossk Productions</a>
+</header>
+<main>
+  <div class="lang" role="group" aria-labelledby="langLabel">
+    <div class="label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+      <span id="langLabel">Language</span>
+    </div>
+    <div class="opts" id="opts"></div>
+  </div>
+  <section class="stage">
+    <div class="frame">
+      <video id="v" controls playsinline preload="metadata"></video>
+      <div class="next" id="next"><button type="button" id="nextBtn"></button></div>
+    </div>
+    <div class="now"><div class="n" id="nowN"></div><div class="t" id="nowT"></div></div>
+  </section>
+  <aside>
+    <h2 id="epsLabel">Episodes</h2>
+    <ol class="eps" id="eps"></ol>
+  </aside>
+</main>
+<footer>&copy; Bossk Productions, LLC</footer>
+
+<script>
+(function () {
+  var MEDIA = "/9thlimb/media/";
+  var LANGS = [
+    { id: "en", name: "English",  sub: "English",  html: "en" },
+    { id: "ja", name: "日本語",    sub: "Japanese", html: "ja" },
+    { id: "zh", name: "中文",      sub: "Mandarin", html: "zh-Hans" },
+    { id: "de", name: "Deutsch",  sub: "German",   html: "de" }
+  ];
+  var UI = {
+    en: { language: "Language", episodes: "Episodes", ep: function (n) { return "Episode " + n; }, next: "Next episode" },
+    ja: { language: "言語",     episodes: "エピソード", ep: function (n) { return "第" + n + "話"; }, next: "次のエピソード" },
+    zh: { language: "语言",     episodes: "剧集",       ep: function (n) { return "第" + n + "集"; }, next: "下一集" },
+    de: { language: "Sprache",  episodes: "Episoden",   ep: function (n) { return "Episode " + n; }, next: "Nächste Episode" }
+  };
+  var EPISODES = [
+    { en: "The Ghost of the Champion",   ja: "チャンピオンの亡霊",   zh: "冠军的亡魂",       de: "Der Geist des Champions" },
+    { en: "The Thread Around His Wrist", ja: "手首の糸",             zh: "他腕上的线",       de: "Der Faden an seinem Handgelenk" },
+    { en: "The River of Lost Fighters",  ja: "失われた戦士たちの川", zh: "逝去战士之河",     de: "Der Fluss der verlorenen Kämpfer" },
+    { en: "The Forbidden Rescue",        ja: "禁じられた救出",       zh: "禁忌的营救",       de: "Die verbotene Rettung" },
+    { en: "The Temptation",              ja: "誘惑",                 zh: "诱惑",             de: "Die Versuchung" },
+    { en: "The Bell of Ghosts",          ja: "亡霊の鐘",             zh: "亡魂之钟",         de: "Die Glocke der Geister" },
+    { en: "The Hunter in the Trees",     ja: "樹上の狩人",           zh: "林中猎手",         de: "Der Jäger in den Bäumen" },
+    { en: "I Saw Losing You",            ja: "君を失うのを見た",     zh: "我看见我失去了你", de: "Ich sah, wie ich dich verliere" }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var v = $("v"), opts = $("opts"), eps = $("eps"), next = $("next");
+  var q = new URLSearchParams(location.search);
+  var valid = function (l) { return LANGS.some(function (x) { return x.id === l; }); };
+  var stored = null; try { stored = localStorage.getItem("knl-lang"); } catch (e) {}
+  var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var lang = valid(q.get("lang")) ? q.get("lang") : valid(stored) ? stored : valid(nav) ? nav : "en";
+  var ep = Math.min(EPISODES.length, Math.max(1, parseInt(q.get("ep"), 10) || 1));
+
+  LANGS.forEach(function (l) {
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.lang = l.id; b.lang = l.html;
+    b.innerHTML = l.name + (l.name === l.sub ? "" : "<small lang=\"en\">" + l.sub + "</small>");
+    b.addEventListener("click", function () { setLang(l.id); });
+    opts.appendChild(b);
+  });
+  EPISODES.forEach(function (e, i) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.dataset.ep = i + 1;
+    b.innerHTML = "<img alt=\"\" loading=\"lazy\" src=\"" + MEDIA + "ep" + (i + 1) + ".jpg\"><span><span class=\"n\"></span><span class=\"t\" style=\"display:block\"></span></span>";
+    b.addEventListener("click", function () { setEpisode(i + 1, true); });
+    li.appendChild(b); eps.appendChild(li);
+  });
+
+  function load(time, play) {
+    next.classList.remove("on");
+    v.poster = MEDIA + "ep" + ep + ".jpg";
+    v.src = MEDIA + "ep" + ep + "_" + lang + ".mp4";
+    if (time > 0) v.addEventListener("loadedmetadata", function () { v.currentTime = Math.min(time, Math.max(0, v.duration - 0.5)); }, { once: true });
+    if (play) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function paint() {
+    var t = UI[lang];
+    document.documentElement.lang = LANGS.filter(function (l) { return l.id === lang; })[0].html;
+    $("langLabel").textContent = t.language; $("epsLabel").textContent = t.episodes;
+    $("nowN").textContent = t.ep(ep); $("nowT").textContent = EPISODES[ep - 1][lang];
+    $("nextBtn").textContent = ep < EPISODES.length ? t.next + " ▶" : "";
+    [].forEach.call(opts.children, function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+    [].forEach.call(eps.querySelectorAll("button"), function (b) {
+      var n = +b.dataset.ep;
+      b.querySelector(".n").textContent = t.ep(n); b.querySelector(".t").textContent = EPISODES[n - 1][lang];
+      if (n === ep) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    document.title = EPISODES[ep - 1][lang] + " – Kickboxer: The Ninth Limb";
+    try { history.replaceState(null, "", location.pathname + "?ep=" + ep + "&lang=" + lang); } catch (e) {}
+  }
+  function setLang(l) {
+    if (l === lang) return;
+    var time = v.ended ? 0 : v.currentTime, play = !v.paused && !v.ended;
+    lang = l; try { localStorage.setItem("knl-lang", l); } catch (e) {}
+    paint(); load(time, play);
+  }
+  function setEpisode(n, play) {
+    ep = n; paint(); load(0, play);
+    if (play && window.matchMedia("(max-width: 820px)").matches) v.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  v.addEventListener("ended", function () { if (ep < EPISODES.length) next.classList.add("on"); });
+  v.addEventListener("play", function () { next.classList.remove("on"); });
+  $("nextBtn").addEventListener("click", function () { setEpisode(ep + 1, true); });
+
+  paint(); load(0, false);
+})();
+</script>
+</body>
+</html>

@@ -59,6 +59,14 @@
       "destination": "/api/newsletter?action=unsubscribe"
     },
     {
+      "source": "/9thlimb",
+      "destination": "/9thlimb/index.html"
+    },
+    {
+      "source": "/9thlimb/",
+      "destination": "/9thlimb/index.html"
+    },
+    {
       "source": "/kickboxer",
       "destination": "/kickboxer/index.html"
     },
