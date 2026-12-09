@@ -146,12 +146,12 @@
     li.appendChild(b); eps.appendChild(li);
   });
 
-  function load(time, play) {
+  function load(time, play, auto) {
     next.classList.remove("on");
     v.poster = MEDIA + "ep" + ep + ".jpg";
     v.src = MEDIA + "ep" + ep + "_" + lang + ".mp4";
     if (time > 0) v.addEventListener("loadedmetadata", function () { v.currentTime = Math.min(time, Math.max(0, v.duration - 0.5)); }, { once: true });
-    if (play) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (play) { var p = v.play(); if (p && p.catch) p.catch(function () { if (auto) next.classList.add("on"); }); }
   }
   function paint() {
     var t = UI[lang];
@@ -174,13 +174,15 @@
     lang = l; try { localStorage.setItem("knl-lang", l); } catch (e) {}
     paint(); load(time, play);
   }
-  function setEpisode(n, play) {
-    ep = n; paint(); load(0, play);
+  function setEpisode(n, play, auto) {
+    ep = n; paint(); load(0, play, auto);
+    if (auto) { $("nextBtn").textContent = "▶ " + UI[lang].ep(ep); return; }
     if (play && window.matchMedia("(max-width: 820px)").matches) v.scrollIntoView({ block: "start", behavior: "smooth" });
   }
-  v.addEventListener("ended", function () { if (ep < EPISODES.length) next.classList.add("on"); });
+  // roll straight into the next episode in the chosen language; the button only shows if the browser blocks autoplay
+  v.addEventListener("ended", function () { if (ep < EPISODES.length) setEpisode(ep + 1, true, true); });
   v.addEventListener("play", function () { next.classList.remove("on"); });
-  $("nextBtn").addEventListener("click", function () { setEpisode(ep + 1, true); });
+  $("nextBtn").addEventListener("click", function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
 
   paint(); load(0, false);
 })();
