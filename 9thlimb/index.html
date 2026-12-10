@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#0b0806; --panel:#15100c; --ink:#f1e6d4; --dim:#9c8f7c; --oxblood:#7a1f1a; --gold:#d9a441; --line:rgba(241,230,212,.12);
-    --display:"Oswald","Yu Gothic","Meiryo","Microsoft YaHei","PingFang SC",sans-serif;
-    --body:"Segoe UI",system-ui,"Yu Gothic","Meiryo","Microsoft YaHei","PingFang SC",sans-serif; }
+    --display:"Oswald","Yu Gothic","Meiryo","Microsoft YaHei","PingFang SC","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Segoe UI",system-ui,"Yu Gothic","Meiryo","Microsoft YaHei","PingFang SC","Leelawadee UI","Thonburi",sans-serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html,body { background:var(--bg); color:var(--ink); font-family:var(--body); min-height:100%; }
   body { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -35,10 +35,10 @@
   .lang { grid-area:lang; align-self:start; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; }
   .lang .label { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
   .lang .label svg { width:18px; height:18px; flex:none; }
-  .lang .opts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
-  .lang button { min-height:54px; padding:8px 4px; border:1.5px solid var(--line); border-radius:8px; background:transparent; color:var(--ink); cursor:pointer;
+  .lang .opts { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .lang button { min-height:54px; padding:8px 2px; border:1.5px solid var(--line); border-radius:8px; background:transparent; color:var(--ink); cursor:pointer;
     font-family:var(--display); font-size:17px; font-weight:500; line-height:1.15; transition:background .15s,border-color .15s; }
-  .lang button small { display:block; font-size:11px; font-weight:400; letter-spacing:.1em; color:var(--dim); text-transform:uppercase; margin-top:2px; }
+  .lang button small { display:block; font-size:10px; font-weight:400; letter-spacing:.06em; color:var(--dim); text-transform:uppercase; margin-top:2px; }
   .lang button:hover { border-color:var(--gold); }
   .lang button[aria-pressed="true"] { background:var(--gold); border-color:var(--gold); color:#1a1208; font-weight:700; }
   .lang button[aria-pressed="true"] small { color:#4a3610; }
@@ -65,7 +65,7 @@
     .stage { width:min(100%, calc((100vh - 250px) * 9 / 16)); margin:0 auto; }
     .lang { padding:10px; }
     .lang .label { margin-bottom:8px; }
-    .lang button { font-size:16px; }
+    .lang button { font-size:15px; }
   }
 </style>
 </head>
@@ -103,23 +103,25 @@
     { id: "en", name: "English",  sub: "English",  html: "en" },
     { id: "ja", name: "日本語",    sub: "Japanese", html: "ja" },
     { id: "zh", name: "中文",      sub: "Mandarin", html: "zh-Hans" },
-    { id: "de", name: "Deutsch",  sub: "German",   html: "de" }
+    { id: "de", name: "Deutsch",  sub: "German",   html: "de" },
+    { id: "th", name: "ไทย",      sub: "Thai",     html: "th" }
   ];
   var UI = {
     en: { language: "Language", episodes: "Episodes", ep: function (n) { return "Episode " + n; }, next: "Next episode" },
     ja: { language: "言語",     episodes: "エピソード", ep: function (n) { return "第" + n + "話"; }, next: "次のエピソード" },
     zh: { language: "语言",     episodes: "剧集",       ep: function (n) { return "第" + n + "集"; }, next: "下一集" },
-    de: { language: "Sprache",  episodes: "Episoden",   ep: function (n) { return "Episode " + n; }, next: "Nächste Episode" }
+    de: { language: "Sprache",  episodes: "Episoden",   ep: function (n) { return "Episode " + n; }, next: "Nächste Episode" },
+    th: { language: "ภาษา",     episodes: "ตอนทั้งหมด", ep: function (n) { return "ตอนที่ " + n; }, next: "ตอนต่อไป" }
   };
   var EPISODES = [
-    { en: "The Ghost of the Champion",   ja: "チャンピオンの亡霊",   zh: "冠军的亡魂",       de: "Der Geist des Champions" },
-    { en: "The Thread Around His Wrist", ja: "手首の糸",             zh: "他腕上的线",       de: "Der Faden an seinem Handgelenk" },
-    { en: "The River of Lost Fighters",  ja: "失われた戦士たちの川", zh: "逝去战士之河",     de: "Der Fluss der verlorenen Kämpfer" },
-    { en: "The Forbidden Rescue",        ja: "禁じられた救出",       zh: "禁忌的营救",       de: "Die verbotene Rettung" },
-    { en: "The Temptation",              ja: "誘惑",                 zh: "诱惑",             de: "Die Versuchung" },
-    { en: "The Bell of Ghosts",          ja: "亡霊の鐘",             zh: "亡魂之钟",         de: "Die Glocke der Geister" },
-    { en: "The Hunter in the Trees",     ja: "樹上の狩人",           zh: "林中猎手",         de: "Der Jäger in den Bäumen" },
-    { en: "I Saw Losing You",            ja: "君を失うのを見た",     zh: "我看见我失去了你", de: "Ich sah, wie ich dich verliere" }
+    { en: "The Ghost of the Champion",   ja: "チャンピオンの亡霊",   zh: "冠军的亡魂",       de: "Der Geist des Champions", th: "วิญญาณของแชมเปี้ยน" },
+    { en: "The Thread Around His Wrist", ja: "手首の糸",             zh: "他腕上的线",       de: "Der Faden an seinem Handgelenk", th: "สายสิญจน์ที่ข้อมือเขา" },
+    { en: "The River of Lost Fighters",  ja: "失われた戦士たちの川", zh: "逝去战士之河",     de: "Der Fluss der verlorenen Kämpfer", th: "แม่น้ำแห่งนักสู้ผู้สาบสูญ" },
+    { en: "The Forbidden Rescue",        ja: "禁じられた救出",       zh: "禁忌的营救",       de: "Die verbotene Rettung", th: "การช่วยชีวิตต้องห้าม" },
+    { en: "The Temptation",              ja: "誘惑",                 zh: "诱惑",             de: "Die Versuchung", th: "สิ่งล่อใจ" },
+    { en: "The Bell of Ghosts",          ja: "亡霊の鐘",             zh: "亡魂之钟",         de: "Die Glocke der Geister", th: "ระฆังแห่งวิญญาณ" },
+    { en: "The Hunter in the Trees",     ja: "樹上の狩人",           zh: "林中猎手",         de: "Der Jäger in den Bäumen", th: "นักล่าบนยอดไม้" },
+    { en: "I Saw Losing You",            ja: "君を失うのを見た",     zh: "我看见我失去了你", de: "Ich sah, wie ich dich verliere", th: "ผมเห็นตัวเองเสียคุณไป" }
   ];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -146,8 +148,16 @@
     li.appendChild(b); eps.appendChild(li);
   });
 
+  var fellBack = false;
+  v.addEventListener("error", function () {
+    if (fellBack || lang === "en") return;
+    fellBack = true; var was = wantPlay;
+    v.src = MEDIA + "ep" + ep + "_en.mp4";
+    if (was) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+  var wantPlay = false;
   function load(time, play, auto) {
-    next.classList.remove("on");
+    next.classList.remove("on"); fellBack = false; wantPlay = !!play;
     v.poster = MEDIA + "ep" + ep + ".jpg";
     v.src = MEDIA + "ep" + ep + "_" + lang + ".mp4";
     if (time > 0) v.addEventListener("loadedmetadata", function () { v.currentTime = Math.min(time, Math.max(0, v.duration - 0.5)); }, { once: true });
