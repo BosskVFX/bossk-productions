@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ADU options</title>
-<meta name="claude:search" content="An interactive 3D comparison of three accessory dwelling unit (ADU) designs, two one-story and one two-story, on a Los Angeles lot, with a home office over the detached garage. Orbit the model, switch designs, and cut away the roof to see furnished rooms.">
+<meta name="claude:search" content="An interactive 3D comparison of three accessory dwelling unit (ADU) designs, two one-story and one two-story, on a Los Angeles lot, with a home office beside the detached garage. Orbit the model, switch designs, and cut away the roof to see furnished rooms.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ ul{padding-left:18px;margin:6px 0 10px;font-size:14px}li{margin:5px 0}
 </style></head><body>
 <header>
 <h1>ADU options</h1>
-<p>All your current ADU options on one page: A and B are one story and keep the main walk to your front door clear; Slim is the two-story design, with its structure locked. The office stays over the garage. Drag to orbit, scroll or pinch to zoom.</p>
+<p>All your current ADU options on one page: A and B are one story and keep the main walk to your front door clear; Slim is the two-story design, with its structure locked. The office is a one-story room beside the existing garage. Drag to orbit, scroll or pinch to zoom.</p>
 </header>
 <main>
 <div id="stage">
@@ -70,7 +70,7 @@ ul{padding-left:18px;margin:6px 0 10px;font-size:14px}li{margin:5px 0}
 <div class="seg" role="group" aria-label="View"><button id="w-out">Outside</button><button id="w-main">ADU inside</button><button id="w-up" hidden>Upstairs</button><button id="w-office">Office inside</button></div>
 <div class="seg" role="group" aria-label="Setting"><button id="s-lot">On my lot</button><button id="s-solo">ADU only</button></div>
 <div class="seg" role="group" aria-label="Labels"><button id="c-on">Labels</button><button id="c-off">Clean view</button></div>
-<div class="seg" role="group" aria-label="Entrance"><button id="d-open">Slider open</button><button id="d-closed">Closed</button></div>
+
 </div>
 <section id="viewer">
 <div id="load">Loading 3D model…</div>
@@ -143,13 +143,13 @@ slim:{label:'C · Slim',
   [10.25,22,14,25.75,0.03,'wood'],[11,24.3,13.7,25.6,2.5,'woodD']],
  notes:['At 728 sq ft total it is under 750, so it should avoid city impact fees.','It leaves the widest south yard (about 39 ft) and ends about 32 ft from the front of your house.']}
 };
-const COMMON2=['Downstairs ceilings are about 8 ft and upstairs about 8 ft, so the flat roof tops out right around 18 ft, the height limit for a two-story ADU near transit. LADBS should confirm your lot qualifies for 18 ft.', 'The stair is inside and starts from open floor, so you walk straight onto it, and the bedroom is part of the unit, not a separate space. The office stays over the garage with its own outdoor stair.', 'It is ultra modern: white stucco, black-framed glass and a flat roof with a deep black fascia, to match the main house.', 'It sits 4 ft behind the white front fence on the 20 ft line, and on the 4 ft line along the alley, and it is under 800 sq ft, so the state front-yard protection applies.', 'The north wall sits on the 4 ft line along the alley, so it generally has to be 1-hour fire-rated with limited window area.', 'There is no bathroom downstairs. Adding a small powder room would take about 20 sq ft from the kitchen or living room.', 'Your lot is in a liquefaction zone, so plan on a soils report and a heavier foundation for both buildings.'];
-const COMMON=['A and B are one story, about 11 ft tall, ultra modern: white stucco, black-framed glass and a flat roof with a deep black fascia, to match the main house. Each has a feature wall of vertical black slats on a side you actually see: facing the patio and your house on A and Slim, and the whole south wall on B, facing the yard and the walk. The street end stays plain white, since the 8 ft fence hides it.', 'Inside: a sofa facing a wall-mounted TV over a walnut media console, the sofa under the front window, dinner seating at the island, and a kitchen with walnut flat-panel lower cabinets, white uppers, quartz counters, a range with a black hood, a stainless fridge and a waterfall island with 3 stools under pendant lights.', 'Each sits 4 ft behind the white front fence on the 20 ft line and on the 4 ft line along the alley, and stays north of the main walk. The gate in the front fence lines up with your front door, so the walk runs straight from the gate to the front steps.', 'Keeping the walk clear limits the ADU to about 22 ft wide. A then stops at 26 ft deep to keep the patio. B goes 40 ft deep and gives up the patio.', 'The entrance is a plain black front door onto the south yard, and the living room has a big window onto the patio.', 'The north wall sits on the 4 ft line along the alley, so it generally has to be 1-hour fire-rated with limited window area. That is why the kitchen and bathroom sit on that side with small, high windows.', 'The office over the garage is a separate accessory building with its own permit. Without a bathroom it needs no plumbing or sewer work.', 'Your lot is in a liquefaction zone, so plan on a soils report and a heavier foundation for both buildings.'];
+const COMMON2=['Downstairs ceilings are about 8 ft and upstairs about 8 ft, so the flat roof tops out right around 18 ft, the height limit for a two-story ADU near transit. LADBS should confirm your lot qualifies for 18 ft.', 'The stair is inside and starts from open floor, so you walk straight onto it, and the bedroom is part of the unit, not a separate space. The office is a one-story room beside the existing garage.', 'It is ultra modern: white stucco, black-framed glass and a flat roof with a deep black fascia, to match the main house.', 'It sits 4 ft behind the white front fence on the 20 ft line, and on the 4 ft line along the alley, and it is under 800 sq ft, so the state front-yard protection applies.', 'The north wall sits on the 4 ft line along the alley, so it generally has to be 1-hour fire-rated with limited window area.', 'There is no bathroom downstairs. Adding a small powder room would take about 20 sq ft from the kitchen or living room.', 'Your lot is in a liquefaction zone, so plan on a soils report and a heavier foundation for both buildings.'];
+const COMMON=['A and B are one story, about 11 ft tall, ultra modern: white stucco, black-framed glass and a flat roof with a deep black fascia, to match the main house. Each has a feature wall of vertical black slats on a side you actually see: facing the patio and your house on A and Slim, and the whole south wall on B, facing the yard and the walk. The street end stays plain white, since the 8 ft fence hides it.', 'Inside: a sofa facing a wall-mounted TV over a walnut media console, the sofa under the front window, dinner seating at the island, and a kitchen with walnut flat-panel lower cabinets, white uppers, quartz counters, a range with a black hood, a stainless fridge and a waterfall island with 3 stools under pendant lights.', 'Each sits 4 ft behind the white front fence on the 20 ft line and on the 4 ft line along the alley, and stays north of the main walk. The gate in the front fence lines up with your front door, so the walk runs straight from the gate to the front steps.', 'Keeping the walk clear limits the ADU to about 22 ft wide. A then stops at 26 ft deep to keep the patio. B goes 40 ft deep and gives up the patio.', 'The entrance is a plain black front door onto the south yard, and the living room has a big window onto the patio.', 'The north wall sits on the 4 ft line along the alley, so it generally has to be 1-hour fire-rated with limited window area. That is why the kitchen and bathroom sit on that side with small, high windows.', 'The office beside the garage is a separate accessory building with its own permit. Without a bathroom it needs no plumbing or sewer work.', 'Your lot is in a liquefaction zone, so plan on a soils report and a heavier foundation for both buildings.'];
 
 const $=i=>document.getElementById(i);
 const wdep=d=>Math.max(0,...(d.wings||[]).map(w=>-w.box[0]));
 const fp=d=>d.W*d.D+(d.wings||[]).reduce((a,w)=>a+(w.box[1]-w.box[0])*(w.box[3]-w.box[2]),0);
-let state={v:'wide22',clean:matchMedia('(max-width:700px)').matches,view:'out',door:'open',site:'lot'};
+let state={v:'wide22',clean:matchMedia('(max-width:700px)').matches,view:'out',door:'open',gar:'beside',site:'lot'};
 function start(d){
  if(d&&V[d.v])state.v=d.v;
  if(d&&['out','up','main'].includes(d.view))state.view=d.view;
@@ -307,6 +307,8 @@ function start(d){
   if(lotG){scene.remove(lotG);lotG.traverse(o=>o.geometry&&o.geometry.dispose());lotG=null}
   if(state.site!=='lot')return;
   lotG=new THREE.Group();scene.add(lotG);
+  const GB=state.gar==='beside';   // beside: keep the existing 24 × 22 garage and add a slanted office along its south wall
+  LOT.garage=GB?[150,174,0,22]:[150,170,0,26];LOT.storage=GB?[[174,0],[192,0],[174,25.2]]:[[170,0],[192,0],[170,29.2]];
   const sh=new THREE.Shape(LOT.poly.map(([u,v])=>{const w=lw(u,v);return new THREE.Vector2(w.x,-w.z)}));
   const lawn=new THREE.Mesh(new THREE.ShapeGeometry(sh),M.pad);lawn.rotation.x=-Math.PI/2;lawn.position.y=-0.5;lawn.receiveShadow=true;lotG.add(lawn);
   const pl=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(LOT.poly.map(([u,v])=>lw(u,v,-0.4))),new THREE.LineBasicMaterial({color:0xffffff}));lotG.add(pl);
@@ -328,10 +330,11 @@ function start(d){
      if(ty==='w'){seg(x,e,y0+sill,y0+sill+oh,'glass');const f=0.18;seg(x,x+f,y0+sill,y0+sill+oh,'black');seg(e-f,e,y0+sill,y0+sill+oh,'black');seg(x,e,y0+sill,y0+sill+f,'black');seg(x,e,y0+sill+oh-f,y0+sill+oh,'black')}
      else seg(x,e,y0+sill,y0+sill+oh,'black');cur=e}
     seg(cur,b,y0,y1,m)};
-   B(u0,u1,-0.5,9.6,v0,v1,'stucco');                                          // garage, with the office floor on top
+   B(u0,u1,-0.5,GB?8.5:9.6,v0,v1,'stucco');                                    // garage (with the office floor on top when the office is over it)
    for(let k=0;k<4;k++)B(u0+2,u1-2,-0.5+k*2,1.45+k*2,v0-0.15,v0+0.02,'black');  // 16 ft sectional garage door on the alley
    B(u0-0.15,u0+0.02,-0.5,6.5,v1-4,v1-1,'black');B(u0-0.3,u0-0.15,2.6,3.4,v1-3.8,v1-3.6,'steel'); // side door facing the house
-   const fy=9.6,top=18;
+   const fy=9.6,top=GB?8.5:18;
+   if(!GB){
    B(u0+0.5,u1-0.5,fy,fy+0.03,v0+0.5,v1-0.5,'wood',og);                       // office floor
    LW('u',v0+0.25,u0,u1,fy,top,0.5,[],'stucco');                               // alley wall, solid
    LW('u',v1-0.25,u0,u1,fy,top,0.5,[[152.5,160.5,2.5,4.5,'w'],[165,168,0,7.2,'d']],'stucco'); // south wall: window + office door
@@ -343,21 +346,42 @@ function start(d){
      ['rug',156,7,166.5,19.5],['tv',168,8.5,169.5,17.5,'-x',7.3,'oak'],['sofa',157,9,160,17,'+x','leather'],['coffee',161.2,11.2,163.4,14.8],
      ['desk',150.5,9,153.1,17,'+x'],['ochair',154.6,13],['eames',152.9,22.7,0.56],['stick',169,25]])}
    labels.push({lev:'office',t:'Office',s:'about 520 sq ft, no bathroom',p:lw(160,13,fy+1),g:lotG});
+   }
    // gable roof (hidden in the "Office inside" view)
-   garRoof=new THREE.Group();lotG.add(garRoof);
+   const gR=new THREE.Group();lotG.add(gR);if(!GB)garRoof=gR;
    {const a=lw(u1,v0),b=lw(u0,v1),aa=b.z-a.z,p=5/12,sh=new THREE.Shape([new THREE.Vector2(-1.5,-1.5*p),new THREE.Vector2(aa/2,aa/2*p),new THREE.Vector2(aa+1.5,-1.5*p)]);
     const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:(b.x-a.x)+3,bevelEnabled:false}),M.hroof);m.castShadow=true;m.receiveShadow=true;
-    m.rotation.y=Math.PI/2;m.position.set(a.x-1.5,top,b.z);garRoof.add(m);
+    m.rotation.y=Math.PI/2;m.position.set(a.x-1.5,top,b.z);gR.add(m);
     const tri=new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(aa/2,aa/2*p),new THREE.Vector2(aa,0)]);
-    for(const x of [a.x,b.x-0.5]){const t=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.5,bevelEnabled:false}),M.stucco);t.rotation.y=Math.PI/2;t.position.set(x,top,b.z);garRoof.add(t)}}
+    for(const x of [a.x,b.x-0.5]){const t=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.5,bevelEnabled:false}),M.stucco);t.rotation.y=Math.PI/2;t.position.set(x,top,b.z);gR.add(t)}}
+   // office beside the garage: one story, its outer wall parallel to the slanted back fence (about 2 ft off it, so that wall is fire-rated with no windows)
+   if(GB){const P=[[150,22.15],[173.8,22.15],[161.8,38],[150,38]],H=9.5,oy=-0.5;
+    const poly=(pts,y,d,m,g)=>{const sh=new THREE.Shape(pts.map(([a,b])=>{const w=lw(a,b);return new THREE.Vector2(w.x,-w.z)}));const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false}),M[m]);me.rotation.x=-Math.PI/2;me.position.y=y;me.castShadow=me.receiveShadow=true;g.add(me);return me};
+    const wl=(p,q,y0,y1,t,m,off=0)=>{const A=lw(...p),Bq=lw(...q),L=Math.hypot(Bq.x-A.x,Bq.z-A.z),me=new THREE.Mesh(new THREE.BoxGeometry(L,y1-y0,t),M[m]);
+     const nx=-(Bq.z-A.z)/L,nz=(Bq.x-A.x)/L;me.position.set((A.x+Bq.x)/2+nx*off,(y0+y1)/2,(A.z+Bq.z)/2+nz*off);me.rotation.y=Math.atan2(-(Bq.z-A.z),Bq.x-A.x);me.castShadow=me.receiveShadow=true;og.add(me)};
+    const at=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f];
+    poly(P,oy,0.25,'wood',og);
+    wl(P[1],P[2],oy,oy+H,0.5,'stucco');wl(P[2],P[3],oy,oy+H,0.5,'stucco');
+    // wall toward the house: a real window opening over the desk, sill at desk height, black frame
+    {const a=at(P[3],P[0],0.2),b=at(P[3],P[0],0.8),s0=oy+2.6,s1=oy+7.4,f=0.18;wl(P[3],a,oy,oy+H,0.5,'stucco');wl(b,P[0],oy,oy+H,0.5,'stucco');wl(a,b,oy,s0,0.5,'stucco');wl(a,b,s1,oy+H,0.5,'stucco');
+     wl(a,b,s0,s1,0.08,'glass');wl(a,b,s0,s0+f,0.5,'black');wl(a,b,s1-f,s1,0.5,'black');wl(a,at(P[3],P[0],0.21),s0,s1,0.5,'black');wl(at(P[3],P[0],0.79),b,s0,s1,0.5,'black')}
+    // windows and door as panels on the wall faces: a clerestory strip on the slanted wall, a desk-height window toward the house, a black door on the south side
+    for(const s2 of [-1,1]){wl(at(P[2],P[3],0.18),at(P[2],P[3],0.45),oy,oy+7.5,0.06,'black',s2*0.28)}
+    poly(P.map(([a,b],i)=>[a+(i===0||i===3?-0.9:0.9),b+(i<2?-0.4:0.9)]),oy+H,0.8,'black',garRoof=new THREE.Group());lotG.add(garRoof);
+    {const oi=new THREE.Group();oi.position.set(LOT.cu,oy+0.25,-LOT.cv);oi.scale.x=-1;og.add(oi);
+     detail(oi,[['rug',154,25.5,163.5,34.5],['desk',150.3,26,152.9,34,'+x'],['ochair',154.5,30],['tv',155,22.45,166,23.7,'+z',6.2,'oak'],
+      ['eames',169,25.6,3.61],['stick',151,37.2]])}
+    labels.push({lev:'office',t:'Office',s:'about 280 sq ft, beside the garage',p:lw(158,30,8),g:lotG});
+    labels.push({lev:'lot',t:'Office beside garage',s:'about 280 sq ft, angled to follow the back fence',p:lw(158,30,12),g:lotG});
+    labels.push({lev:'lot',t:'Garage',s:'existing, about 24 × 22 ft',p:lw(162,11,10),g:lotG});}
    // outdoor stair on the south side: 14 risers up to a landing at the office door
-   const rise=(fy+0.5)/14;
+   if(!GB){const rise=(fy+0.5)/14;
    for(let i=1;i<=13;i++)B(151.5+i-1,152.55+i-1,-0.5+i*rise-0.2,-0.5+i*rise,v1+0.1,v1+3.6,'black');
    B(164.5,168.5,fy-0.4,fy,v1+0.1,v1+3.6,'black');
    for(const x of [151.6,164.6,168.3])B(x,x+0.2,-0.5,fy+3.5,v1+3.4,v1+3.6,'black');
    B(164.5,168.5,fy+3.4,fy+3.6,v1+3.4,v1+3.6,'black');B(168.3,168.5,fy+3.4,fy+3.6,v1+0.1,v1+3.6,'black');
    {const A=lw(152,v1+3.5),C=lw(164.5,v1+3.5),L=Math.hypot(C.x-A.x,fy-0.6),r=new THREE.Mesh(new THREE.BoxGeometry(L,0.2,0.2),M.black);
-    r.position.set((A.x+C.x)/2,(0.4+fy)/2+3.2,A.z);r.rotation.z=Math.atan2(fy-0.6,C.x-A.x);lotG.add(r)}}
+    r.position.set((A.x+C.x)/2,(0.4+fy)/2+3.2,A.z);r.rotation.z=Math.atan2(fy-0.6,C.x-A.x);lotG.add(r)}}}
   // front of the house: black double doors up 4 steps, concrete porch, concrete flower beds and two bay windows
   {const F=LOT.house[0][0],v0=LOT.house[0][2],v1=LOT.house[0][3],c=(v0+v1)/2,r=0.58,top=-0.5+4*r;
    const bx=(u0,u1,y0,y1,a,b,m)=>{const p=lw(u1,a),q=lw(u0,b);box(lotG,p.x,q.x,y0,y1,p.z,q.z,m)};
@@ -387,8 +411,8 @@ function start(d){
    const fence=(u1,a,u2,b)=>{const A=lw(u1,a),B=lw(u2,b),L=Math.hypot(B.x-A.x,B.z-A.z);if(L<0.5)return;
     const m=new THREE.Mesh(new THREE.BoxGeometry(L,8,0.2),M.vinyl);m.position.set((A.x+B.x)/2,3.5,(A.z+B.z)/2);m.rotation.y=Math.atan2(-(B.z-A.z),B.x-A.x);m.castShadow=m.receiveShadow=true;lotG.add(m);
     const n=Math.max(1,Math.round(L/8));for(let i=0;i<=n;i++){const t=i/n,p=new THREE.Mesh(new THREE.BoxGeometry(0.45,8.4,0.45),M.vinyl);p.position.set(A.x+(B.x-A.x)*t,3.7,A.z+(B.z-A.z)*t);p.castShadow=true;lotG.add(p)}};
-   const wc=193-29.2*43/57;
-   fence(fz,0,LOT.garage[0],0);fence(wc,29.2,150,57);fence(150,57,fz,57);fence(fz,57,fz,sEdge+4);
+   const sv=LOT.storage[2][1],wc=193-sv*43/57;
+   fence(fz,0,LOT.garage[0],0);fence(wc,sv,150,57);fence(150,57,fz,57);fence(fz,57,fz,sEdge+4);
    // 4 ft gate just south of the ADU, with a short walk to it from the driveway
    {const p=lw(fz+0.1,sEdge+0.25),q=lw(fz-0.1,sEdge+3.75);box(lotG,p.x,q.x,-0.3,7.2,p.z,q.z,'vinyl');const h=lw(fz-0.25,sEdge+3.2),h2=lw(fz-0.1,sEdge+3.4);box(lotG,h.x,h2.x,3.2,3.9,h.z,h2.z,'black');for(const w of [sEdge,sEdge+4]){const a=lw(fz+0.3,w-0.3),b=lw(fz-0.3,w+0.3);box(lotG,a.x,b.x,-0.5,8,a.z,b.z,'vinyl')}if(sEdge+4>20){const a=lw(fz,20),b=lw(fz-5,sEdge+4.5);box(lotG,a.x,b.x,-0.5,-0.455,a.z,b.z,'drive')}}fence(fz,0,fz,sEdge);
    {const p=lw(fz,0.3),q=lw(0,20);box(lotG,p.x,q.x,-0.5,-0.46,p.z,q.z,'drive')}
@@ -431,9 +455,9 @@ function start(d){
     lab('Alley door','',lw(lastU,2,9))}}
   lab('ADU',v.up?'two story':'one story',lw(LOT.U0+v.D/2,LOT.N+wide/2,17));
   lab('Your house','approx.',lw(110,30,18));
-  lab('Office over garage','about 520 sq ft, no bathroom',lw(160,13,23));
-  lab('Office stair','south side',lw(157,30,8));
-  lab('Garage door','16 ft, on the alley',lw(160,-3,5));lab('Garage','20 wide × 26 ft long for a truck',lw(160,13,4));
+  if(state.gar!=='beside'){lab('Office over garage','about 520 sq ft, no bathroom',lw(160,13,23));
+  lab('Office stair','south side',lw(157,30,8));lab('Garage','20 wide × 26 ft long for a truck',lw(160,13,4))}
+  lab('Garage door','16 ft, on the alley',lw(160,-3,5));
   lab('Side door','',lw(LOT.garage[0]-2,19.5,4));
   lab('Raised patio','',lw(128,44,8));
   lab('2-car driveway','',lw(10,10,1));
@@ -516,14 +540,14 @@ function start(d){
   if(reset){
    const s=Math.max(W,D)*(cam.aspect<1.3?1.45:1.15),L=(x,y,z)=>root.localToWorld(new THREE.Vector3(x+W/2,y,z+D/2));
    root.updateMatrixWorld();
-   if(vv==='office'){const t=lw(162,11,10);ctl.target.copy(t);cam.position.set(t.x+40,t.y+46,t.z+44)}
+   if(vv==='office'){if(state.gar==='beside'){const t=lw(159,30,3);ctl.target.copy(t);cam.position.set(t.x+24,t.y+34,t.z+30)}else{const t=lw(162,11,10);ctl.target.copy(t);cam.position.set(t.x+40,t.y+46,t.z+44)}}
    else if(vv==='out'&&lot){const k=cam.aspect<1.3?1.35:1;ctl.target.set(LOT.cu-82,2,4);cam.position.set(LOT.cu-82+45*k,95*k,120*k)}
    else if(vv==='out'){cam.position.copy(L(s*1.25,s*0.75,-s*1.35));ctl.target.copy(L(0,8,0))}
    else{cam.position.copy(L(s*0.45,s*1.5,-s*0.95));ctl.target.copy(L(0,vv==='up'?10:0,0))}
    ctl.update();
   }
-  {const t=V[state.v].up;$('w-up').hidden=!t;$('d-open').parentElement.hidden=!V[state.v].ext.l.some(o=>o[4]==='s');$('w-main').textContent=t?'Downstairs':'ADU inside'}
-  for(const [id,k,val] of [...Object.keys(V).map(k=>['v-'+k,'v',k]),['w-out','view','out'],['w-main','view','main'],['w-up','view','up'],['w-office','view','office'],['d-open','door','open'],['d-closed','door','closed'],['s-lot','site','lot'],['s-solo','site','solo'],['c-on','clean',false],['c-off','clean',true]])$(id).setAttribute('aria-pressed',state[k]===val);
+  {const t=V[state.v].up;$('w-up').hidden=!t;$('w-main').textContent=t?'Downstairs':'ADU inside'}
+  for(const [id,k,val] of [...Object.keys(V).map(k=>['v-'+k,'v',k]),['w-out','view','out'],['w-main','view','main'],['w-up','view','up'],['w-office','view','office'],['s-lot','site','lot'],['s-solo','site','solo'],['c-on','clean',false],['c-off','clean',true]])$(id).setAttribute('aria-pressed',state[k]===val);
  }
  function info(){
   const v=V[state.v],tot=v.main+v.up,pc=n=>(n/1200*100).toFixed(1)+'%',f=n=>n.toLocaleString('en-US');
@@ -537,7 +561,7 @@ function start(d){
   <div class="track"><i style="width:${pc(v.main)};background:var(--acc)"></i></div></div>
   <div class="bar"><div><span>Against the 800 sq ft front-yard protection</span><span>${tot<=800?'within':'over'}</span></div><div class="track"><i style="width:${Math.min(100,tot/800*100).toFixed(1)}%;background:${tot<=800?'var(--acc)':'#c0392b'}"></i></div></div>
   <div class="bar"><div><span>Against the 750 sq ft impact-fee cutoff</span><span>${tot<750?'under':'over'}</span></div><div class="track"><i style="width:${Math.min(100,tot/750*100).toFixed(1)}%;background:${tot<750?'var(--acc)':'#c0392b'}"></i></div></div>
-  ${state.site==='lot'?`<h2>On your lot</h2><ul><li>Your lot is about 57 ft wide along Willis Ave and 150 to 193 ft deep (9,781 sq ft), with the alley along the north side.</li><li>Your house sits about ${LOT.house[0][0]} ft back from the street, so the front yard is roughly 57 × 80 ft.</li><li>The ADU’s street wall sits 4 ft behind the front fence on the 20 ft line, and its north wall sits on the 4 ft line along the alley. The black front door opens onto the south yard (about ${v.wings?`${57-LOT.N-v.W-wdep(v)} ft wide beside the wing${v.wings.length>1?'s':''}, ${57-LOT.N-v.W} ft beside the bar`:`${57-LOT.N-v.W} ft wide`}), leaving about ${Math.round(LOT.house[0][0]-LOT.U0-v.D)} ft between the ADU and your house.</li><li>The garage is 26 ft long from the alley door to the back wall (4 ft longer than before) so a truck fits nose-in, and 20 ft wide, with a 16 ft car door on the alley and a side door facing your house. The office sits on a new second floor over it, about 20 × 26 ft with no bathroom, reached by an outdoor stair along the south side.</li><li>An 8 ft white vinyl fence runs along the alley, rear and south property lines and closes across the 20 ft line in front, with a 4 ft gate just south of the ADU. In front of it are a 2-car driveway on the north side and turf on the south side.</li><li>Your house is drawn with black double front doors up 4 steps onto a small concrete porch, concrete flower beds across the rest of the front with a large flush window centered in each, black roofs, turf across the front yard south of the front steps, 4 × 6 ft concrete slabs with thin white-rock joints everywhere else (including the 8 ft walkway along the north side, the south side and the back), a straight south wall, a raised concrete slab patio with no railing (about 16 × 13 ft) cut into the back south corner, with steps down toward the garage, and a detached garage at the back that runs to the alley property line, with a storage room filling the triangle corner behind it. The sizes are approximate, so a survey will give the real outline.</li></ul>`:''}
+  ${state.site==='lot'?`<h2>On your lot</h2><ul><li>Your lot is about 57 ft wide along Willis Ave and 150 to 193 ft deep (9,781 sq ft), with the alley along the north side.</li><li>Your house sits about ${LOT.house[0][0]} ft back from the street, so the front yard is roughly 57 × 80 ft.</li><li>The ADU’s street wall sits 4 ft behind the front fence on the 20 ft line, and its north wall sits on the 4 ft line along the alley. The black front door opens onto the south yard (about ${v.wings?`${57-LOT.N-v.W-wdep(v)} ft wide beside the wing${v.wings.length>1?'s':''}, ${57-LOT.N-v.W} ft beside the bar`:`${57-LOT.N-v.W} ft wide`}), leaving about ${Math.round(LOT.house[0][0]-LOT.U0-v.D)} ft between the ADU and your house.</li>${state.gar==='beside'?'<li>Office beside garage: the existing garage stays as it is (about 24 × 22 ft, one story). A new one-story office, about 280 sq ft, is built against its south wall, flush with the garage’s house-side wall and about 16 ft deep, with its outer wall angled to run parallel to the slanted back fence about 2 ft off it. That close, the angled wall has to be fire-rated with no windows. It covers the side door to the storage room. Sizes are approximate until measured.</li>':'<li>The garage is 26 ft long from the alley door to the back wall (4 ft longer than before) so a truck fits nose-in, and 20 ft wide, with a 16 ft car door on the alley and a side door facing your house. The office sits on a new second floor over it, about 20 × 26 ft with no bathroom, reached by an outdoor stair along the south side.</li>'}<li>An 8 ft white vinyl fence runs along the alley, rear and south property lines and closes across the 20 ft line in front, with a 4 ft gate just south of the ADU. In front of it are a 2-car driveway on the north side and turf on the south side.</li><li>Your house is drawn with black double front doors up 4 steps onto a small concrete porch, concrete flower beds across the rest of the front with a large flush window centered in each, black roofs, turf across the front yard south of the front steps, 4 × 6 ft concrete slabs with thin white-rock joints everywhere else (including the 8 ft walkway along the north side, the south side and the back), a straight south wall, a raised concrete slab patio with no railing (about 16 × 13 ft) cut into the back south corner, with steps down toward the garage, and a detached garage at the back that runs to the alley property line, with a storage room filling the triangle corner behind it. The sizes are approximate, so a survey will give the real outline.</li></ul>`:''}
   <h2>Rooms</h2><table><tbody>${v.up?rows('Downstairs',v.rooms)+rows('Upstairs',v.urooms):rows('9 ft ceilings',v.rooms)}</tbody></table>
   <p class="fine">Room sizes are measured to wall centerlines, so they’re approximate.</p>
   <h2>Things to know</h2><ul>${[...v.notes,...(v.up?COMMON2:COMMON)].map(n=>`<li>${n}</li>`).join('')}</ul>`;
@@ -564,8 +588,6 @@ function start(d){
  $('w-up').onclick=()=>{state.view='up';applyView(true)};
  $('w-main').onclick=()=>{state.view='main';applyView(true)};
  $('w-office').onclick=()=>{state.view='office';if(state.site!=='lot'){state.site='lot';build()}else applyView(true)};
- $('d-open').onclick=()=>{state.door='open';build(false)};
- $('d-closed').onclick=()=>{state.door='closed';build(false)};
  $('s-lot').onclick=()=>{state.site='lot';build()};
  $('s-solo').onclick=()=>{state.site='solo';build()};
  size();build();loop();
