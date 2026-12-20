@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADU options</title>
+<meta name="claude:search" content="An interactive 3D comparison of three accessory dwelling unit (ADU) designs, two one-story and one two-story, on a Los Angeles lot, with a home office over the detached garage. Orbit the model, switch designs, and cut away the roof to see furnished rooms.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7ecee,#13171b);--panel:light-dark(#ffffff,#1c2126);--ink:light-dark(#1b1f23,#e9ecef);--mute:light-dark(#58616a,#9aa4ad);--line:light-dark(#d5dce0,#2e353b);--acc:#c8662f;--up:light-dark(#21415a,#8fbbe0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{padding:18px 20px 12px;max-width:1400px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 4px;font-weight:800}
+header p{margin:0;color:var(--mute);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;padding:0 20px 24px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#viewer{position:relative;height:min(78vh,760px);min-height:420px;border-radius:14px;overflow:hidden;background:linear-gradient(light-dark(#cfe0ea,#1d2a35),light-dark(#eef3f4,#151b20))}
+#viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;transform:translate(-50%,-50%);background:light-dark(#ffffffe6,#1c2126e6);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:13px;line-height:1.25;white-space:nowrap;box-shadow:0 1px 4px #0003;text-align:center}
+.lb b{display:block;font-weight:600}.lb span{color:var(--mute)}
+#stage{position:relative}
+#ctl{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none;z-index:2}
+.seg{display:flex;background:var(--panel);border-radius:10px;padding:3px;box-shadow:0 1px 6px #0002;pointer-events:auto}
+.seg button{font:600 14px Archivo,sans-serif;border:0;background:none;color:var(--ink);min-height:40px;padding:0 12px;border-radius:8px;cursor:pointer}
+.seg[hidden]{display:none}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--up);outline-offset:2px}
+#hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute)}
+aside{background:var(--panel);border-radius:14px;padding:18px 18px 8px}
+.big{font-size:48px;font-weight:800;line-height:1}
+.big small{font-size:18px;font-weight:600;color:var(--mute)}
+.sub{color:var(--mute);margin:4px 0 14px}
+.bar{margin:8px 0}.bar div{display:flex;justify-content:space-between;font-size:14px}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+h2{font-size:17px;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:5px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--mute)}
+tr.fl td{font-weight:600;color:var(--ink);border-bottom:0;padding-top:12px}
+ul{padding-left:18px;margin:6px 0 10px;font-size:14px}li{margin:5px 0}
+.fine{font-size:13px;color:var(--mute)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+@media(max-width:700px){
+ header{padding:14px 14px 10px}header p{font-size:14px;line-height:1.45}
+ main{padding:0 10px 20px;gap:12px}
+ #ctl{position:static;gap:6px;margin-bottom:8px}
+ .seg{flex:1 1 auto;box-shadow:none;border:1px solid var(--line)}
+ #vseg,.seg[aria-label=View]{flex-basis:100%}
+ .seg button{flex:1 1 0;min-height:44px;padding:4px 6px;font-size:13px;line-height:1.2;white-space:normal}
+ #viewer{height:62vh;min-height:340px;max-height:560px;border-radius:12px}
+ .lb{font-size:11px;padding:3px 6px;border-radius:6px}
+ #hint{font-size:11px;left:10px;bottom:6px}
+ aside{padding:16px 14px 6px;border-radius:12px}
+ .big{font-size:40px}.big small{font-size:16px}
+ .bar div{flex-wrap:wrap;column-gap:8px;font-size:13px}
+ ul,table{font-size:13.5px}
+}
+</style></head><body>
+<header>
+<h1>ADU options</h1>
+<p>All your current ADU options on one page: A and B are one story and keep the main walk to your front door clear; Slim is the two-story design, with its structure locked. The office stays over the garage. Drag to orbit, scroll or pinch to zoom.</p>
+</header>
+<main>
+<div id="stage">
+<div id="ctl">
+<div class="seg" role="group" aria-label="Design" id="vseg"></div>
+<div class="seg" role="group" aria-label="View"><button id="w-out">Outside</button><button id="w-main">ADU inside</button><button id="w-up" hidden>Upstairs</button><button id="w-office">Office inside</button></div>
+<div class="seg" role="group" aria-label="Setting"><button id="s-lot">On my lot</button><button id="s-solo">ADU only</button></div>
+<div class="seg" role="group" aria-label="Labels"><button id="c-on">Labels</button><button id="c-off">Clean view</button></div>
+<div class="seg" role="group" aria-label="Entrance"><button id="d-open">Slider open</button><button id="d-closed">Closed</button></div>
+</div>
+<section id="viewer">
+<div id="load">Loading 3D model…</div>
+<div id="labels"></div>
+<div id="hint">Concept massing, not construction drawings.</div>
+</section>
+</div>
+<aside id="info"></aside>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const V={
+// one-story ADU. local frame: x runs south (0) to north (W, on the 4 ft alley line); z runs from the house side (0) to the street side (D)
+wide22:{label:'A · 22 × 26',
+ W:22,D:26,main:572,up:0,urooms:[],
+ idea:'A one-bedroom, 22 × 26 ft, sized to keep both the patio and the main walk to your front door. A living room and kitchen at the house end, opening onto the patio, with the bedroom, bathroom and a closet with laundry toward the street.',
+ ext:{f:[[2.5,10.5,3,4.5,'w']],r:[[3,10,4,2.5,'w'],[17,20,5,2,'w'],[22.5,25,5,2,'w']],b:[[2,10,3,4.5,'w']],l:[[5.5,8.5,0,7.5,'k'],[16,24,3,4,'w']]},
+ int:[['x',14,0,22,[[8.5,11.17,0,6.8,'o'],[13.5,16.17,0,6.8,'o']]],['z',12,14,26,[[22,24.67,0,6.8,'o']]],['x',21,12,22,[]]],
+ rooms:[['Living room',0,0,13,14,'wood'],['Kitchen',13,0,22,14,'wood'],['Bedroom',0,14,12,26,'wood'],['Bathroom',12,14,22,21,'tile'],['Closet + laundry',12,21,22,26,'wood']],
+ slats:[['f',10.65,22.53]],
+ det:[['rug',1.5,0.6,9.5,8.6],['sofa',2,0.4,9,3.4,'+z'],['coffee',3.5,4.7,7.5,6.1],['tv',1.5,12.53,7.5,13.835,'-z'],
+  ['lamp',9.7,1.3],['plant',0.95,13.1],
+  ['base',13.4,0.25,15.5,2.25,'+z'],['range',15.5,0.25,18,2.25,'+z'],['base',18,0.25,19.75,2.25,'+z'],['hood',15.5,0.25,18,2.05,'+z'],
+  ['upper',13.4,0.25,15.5,1.35,'+z'],['upper',18,0.25,21.75,1.35,'+z'],
+  ['base',19.75,0.25,21.75,11,'-x'],['sink',19.75,0.25,21.75,11,'-x',6.5],['fridge',19.25,11.2,21.75,13.6,'-x'],
+  ['island',13.8,5.5,16.6,10.5,'-x'],['stool',13.3,6.6],['stool',13.3,8],['stool',13.3,9.4],['pendant',15.7,6.8],['pendant',15.7,9.2]],
+ furn:[[18.5,14.4,21.7,17.6,0.4,'tileD'],[18.4,14.4,18.5,17.6,7,'glass'],[20.2,19,21.8,20.6,1.4,'white'],[12.4,18,14.4,20.7,3,'woodD'],
+  [19.4,23.4,21.7,25.7,3,'white'],[17,23.4,19.2,25.7,3,'white'],[12.4,25.3,16.5,25.7,7,'woodD'],
+  [5.5,17,11.6,23,2,'bed'],[11.2,17,11.6,23,3.4,'woodD'],[10.3,15.5,11.6,16.8,2,'woodD'],[10.3,23.2,11.6,24.5,2,'woodD']],
+ notes:['At 572 sq ft it is under 750, so it should avoid city impact fees.','It keeps the patio with the fire pit and dining table between the ADU and your house.']},
+long:{label:'B · 20 × 40',
+ W:20,D:40,main:800,up:0,urooms:[],
+ idea:'A long 20 × 40 ft box that reaches back toward your house. A big open living room and kitchen at the house end, and a bedroom suite at the street end. The bathroom opens off the bedroom, and a shallow closet with sliding doors runs along the alley wall: a stacked washer and dryer at one end and clothes storage along the rest.',
+ ext:{f:[[5,15,2.5,5,'w']],r:[[4,10,4,2.5,'w'],[21,25,5,2,'w']],b:[[12.5,18.5,3,4.5,'w']],l:[[6.5,9.5,0,7.5,'k'],[20,26,3,4,'w']]},
+ int:[['x',18,0,20,[[3,5.67,0,6.8,'o']]],['z',10,18,28,[[24,26.67,0,6.8,'o']]],['x',28,10,20,[]],['z',17.25,28,39.75,[[28.4,39.35,0,7,'o']]]],
+ rooms:[['Living room',0,0,12,18,'wood'],['Kitchen',12,0,20,18,'wood'],['Bathroom',10,18,20,28,'tile'],['Closet + laundry',17.25,28,20,40,'wood',33],['Bedroom',0,18,10,40,'wood',307],['',10,28,17.25,40,'wood']],
+ slats:[['l',-0.53,40.53]],
+ det:[['rug',0.6,0.6,9.4,9],['sofa',1.5,0.4,8.5,3.4,'+z'],['coffee',3,4.7,7,6.1],['tv',5.5,16.5,10.5,17.835,'-z'],
+  ['lamp',0.8,1.0],['plant',0.95,16.9],
+  ['pantry',15.4,0.25,17.75,2.25,'+z'],
+  ['base',17.75,0.25,19.75,11.2,'-x'],['sink',17.75,0.25,19.75,11.2,'-x',7],['range',17.75,11.2,19.75,13.7,'-x'],['base',17.75,13.7,19.75,15,'-x'],['hood',17.95,11.2,19.75,13.7,'-x'],
+  ['upper',18.65,0.25,19.75,3.8,'-x'],['upper',18.65,10.2,19.75,11.2,'-x'],['upper',18.65,13.7,19.75,15,'-x'],
+  ['fridge',17.25,15.2,19.75,17.6,'-x'],
+  ['island',12.3,4.5,15.3,12,'-x'],['stool',11.75,5.8],['stool',11.75,8.25],['stool',11.75,10.7],['pendant',14.3,6.5],['pendant',14.3,10]],
+ furn:[[16.5,23.5,19.7,27.7,0.4,'tileD'],[16.4,23.5,16.5,27.7,7,'glass'],[16.5,23.4,19.7,23.5,7,'glass'],[18.2,18.4,19.8,19.9,1.4,'white'],[10.4,18.4,12.4,22.5,3,'woodD'],
+  [17.6,28.5,19.7,30.9,6.3,'white'],[18.9,31.3,19.7,39.5,7,'woodD'],[17.7,31.3,18.8,39.5,0.3,'woodD'],
+  [17.05,31.3,17.15,34.1,7,'woodD'],[17.18,33.9,17.28,36.7,7,'woodD'],[17.05,36.5,17.15,39.35,7,'woodD'],[17.18,31.1,17.28,33.9,7,'woodD'],
+  [4,33.5,10,39.6,2,'bed'],[4,39.2,10,39.6,3.4,'woodD'],[2.6,38.3,3.9,39.6,2,'woodD'],[10.1,38.3,11.4,39.6,2,'woodD'],[11,28.3,15,29.8,3,'woodD'],[0.6,21,3,23.4,2.7,'sofa']],
+ notes:['At 800 sq ft it is right at the limit that protects a front-yard ADU from being denied over setbacks, and just over the 750 sq ft fee cutoff, so the city can charge impact fees.','It ends about 18 ft from your house, so there is no room for the patio with the fire pit and dining table. It is dropped for this option.']},
+slim:{label:'C · Slim',
+ W:14,D:26,main:364,up:364,stair:{x0:10.25,x1:13.75,zb:22,zt:9.75},
+ idea:'A narrow 14 ft wide two-story bar along the alley, leaving the widest south yard. The kitchen is at the house end, with a peninsula off the end wall and the window starting right where its counter stops. A black slat front door opens into the living room, where the sofa faces a big TV on the wall that encloses the stair, with a storage closet under it. The stair starts at the street end and rises toward the house. Upstairs: bathroom, closet with laundry and a hall at the house end, and the bedroom toward the street.',
+ ext:{f:[[6.6,11.6,4,2.5,'w']],r:[[23,25.5,4,2.5,'w']],b:[[2,9,3,4.5,'w']],l:[[3,9,3,4,'w'],[22,25,0,7.5,'k']]},
+ int:[['z',10.25,9.75,22,[[10.3,12.8,0,6.6,'d']]]],
+ rooms:[['Kitchen + dining',0,0,14,9.75,'wood'],['Living room',0,9.75,10.25,26,'wood'],['Storage under stair',10.25,9.75,14,16,'wood'],['Stair + landing',10.25,16,14,26,'wood']],
+ slats:[['f',-0.53,14.53],['l',-0.53,9.75]],
+ det:[['base',6.6,0.25,13.75,2.25,'+z'],['sink',6.6,0.25,13.75,2.25,'+z',2.5],['upper',11.75,0.25,13.75,1.35,'+z'],
+  ['fridge',11.25,2.45,13.75,4.85,'-x'],['pantry',11.75,4.85,13.75,7,'-x'],
+  ['island',3.4,0.25,6.6,7.6,'-x'],['cooktop',4.7,2.8,6.3,5.2],['stool',2.85,2.2],['stool',2.85,4],['stool',2.85,5.8],['pendant',5,2.4],['pendant',5,5.6],
+  ['rug',0.6,12.5,8.6,21.5],['sofa',0.4,13.5,3.4,20.5,'+x'],['coffee',4.4,15,5.8,19],['tv',8.85,13.5,10.085,20.5,'-x',6.2],['lamp',0.9,12.7],['plant',9.3,25.1]],
+ furn:[],
+ uext:{f:[[2,5,5,2,'w'],[9,13,5,2,'w']],r:[[12,18,3,4,'w'],[23,25,4,2.5,'w']],b:[[2,10,3,4.5,'w']],l:[[12,22,2.5,5,'w'],[4.5,7,5,2,'w']]},
+ uint:[['z',7,0,9.75,[[6.5,9,0,6.8,'o']]],['x',5.5,7,14,[[8.5,11,0,6.8,'o']]],['x',9.75,0,10.25,[[7.4,10,0,6.8,'o']]],['z',10.25,9.75,22,[]],['x',22,10.25,13.75,[]]],
+ urooms:[['Bathroom',0,0,7,9.75,'tile'],['Closet + laundry',7,0,14,5.5,'wood'],['Hall',7,5.5,14,9.75,'wood'],['Bedroom',0,9.75,10.25,26,'wood']],
+ ufurn:[[0.3,0.3,3.5,3.5,0.4,'tileD'],[3.5,0.3,3.6,3.5,7,'glass'],[0.4,7.8,1.9,9.4,1.4,'white'],[0.3,4.3,2.3,7,3,'woodD'],
+  [11.5,0.3,13.7,2.5,3,'white'],[9.2,0.3,11.4,2.5,3,'white'],[7.3,2.8,7.7,5.2,7,'woodD'],
+  [3.8,14,9.9,20,2,'bed'],[9.5,14,9.9,20,3.4,'woodD'],[8.6,12.5,9.9,13.8,2,'woodD'],[8.6,20.2,9.9,21.5,2,'woodD'],[0.3,23,1.8,25.6,3,'woodD'],
+  [10.25,22,14,25.75,0.03,'wood'],[11,24.3,13.7,25.6,2.5,'woodD']],
+ notes:['At 728 sq ft total it is under 750, so it should avoid city impact fees.','It leaves the widest south yard (about 39 ft) and ends about 32 ft from the front of your house.']}
+};
+const COMMON2=['Downstairs ceilings are about 8 ft and upstairs about 8 ft, so the flat roof tops out right around 18 ft, the height limit for a two-story ADU near transit. LADBS should confirm your lot qualifies for 18 ft.', 'The stair is inside and starts from open floor, so you walk straight onto it, and the bedroom is part of the unit, not a separate space. The office stays over the garage with its own outdoor stair.', 'It is ultra modern: white stucco, black-framed glass and a flat roof with a deep black fascia, to match the main house.', 'It sits 4 ft behind the white front fence on the 20 ft line, and on the 4 ft line along the alley, and it is under 800 sq ft, so the state front-yard protection applies.', 'The north wall sits on the 4 ft line along the alley, so it generally has to be 1-hour fire-rated with limited window area.', 'There is no bathroom downstairs. Adding a small powder room would take about 20 sq ft from the kitchen or living room.', 'Your lot is in a liquefaction zone, so plan on a soils report and a heavier foundation for both buildings.'];
+const COMMON=['A and B are one story, about 11 ft tall, ultra modern: white stucco, black-framed glass and a flat roof with a deep black fascia, to match the main house. Each has a feature wall of vertical black slats on a side you actually see: facing the patio and your house on A and Slim, and the whole south wall on B, facing the yard and the walk. The street end stays plain white, since the 8 ft fence hides it.', 'Inside: a sofa facing a wall-mounted TV over a walnut media console, the sofa under the front window, dinner seating at the island, and a kitchen with walnut flat-panel lower cabinets, white uppers, quartz counters, a range with a black hood, a stainless fridge and a waterfall island with 3 stools under pendant lights.', 'Each sits 4 ft behind the white front fence on the 20 ft line and on the 4 ft line along the alley, and stays north of the main walk. The gate in the front fence lines up with your front door, so the walk runs straight from the gate to the front steps.', 'Keeping the walk clear limits the ADU to about 22 ft wide. A then stops at 26 ft deep to keep the patio. B goes 40 ft deep and gives up the patio.', 'The entrance is a plain black front door onto the south yard, and the living room has a big window onto the patio.', 'The north wall sits on the 4 ft line along the alley, so it generally has to be 1-hour fire-rated with limited window area. That is why the kitchen and bathroom sit on that side with small, high windows.', 'The office over the garage is a separate accessory building with its own permit. Without a bathroom it needs no plumbing or sewer work.', 'Your lot is in a liquefaction zone, so plan on a soils report and a heavier foundation for both buildings.'];
+
+const $=i=>document.getElementById(i);
+const wdep=d=>Math.max(0,...(d.wings||[]).map(w=>-w.box[0]));
+const fp=d=>d.W*d.D+(d.wings||[]).reduce((a,w)=>a+(w.box[1]-w.box[0])*(w.box[3]-w.box[2]),0);
+let state={v:'wide22',clean:matchMedia('(max-width:700px)').matches,view:'out',door:'open',site:'lot'};
+function start(d){
+ if(d&&V[d.v])state.v=d.v;
+ if(d&&['out','up','main'].includes(d.view))state.view=d.view;
+ if(d&&['open','closed'].includes(d.door))state.door=d.door;
+ if(d&&['lot','solo'].includes(d.site))state.site=d.site;
+ window.claude?.hot?.snapshot?.(()=>state);
+ if(!window.THREE||!THREE.OrbitControls){$('load').textContent='The 3D library could not load. Reload the page to try again.';return}
+ $('load').remove();
+ const vw=$('viewer'),lbl=$('labels');
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ vw.prepend(R.domElement);
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(40,1,0.5,600);
+ const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.49;ctl.minDistance=12;ctl.maxDistance=140;
+ scene.add(new THREE.HemisphereLight(0xeaf4ff,0x6d7a55,0.75));
+ const sun=new THREE.DirectionalLight(0xfff3e0,0.95);sun.position.set(40,60,-25);sun.castShadow=true;
+ sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:200});sun.shadow.bias=-0.0005;scene.add(sun);
+ const M={};
+ const mat=(k,c,o)=>M[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.85},o||{}));
+ mat('stucco',0xf2eee7);mat('inner',0xf7f5f1);mat('clad',0xa8714a,{roughness:0.7});mat('roof',0x1d1f22);mat('trim',0x2c3034);
+ mat('wood',0xd1ab7f);mat('tile',0xe1e7ea,{roughness:0.4});mat('slab',0xa3a29c);mat('ground',0x93a873,{roughness:1});mat('path',0xcfcac0);
+ mat('lawn',0xa9c47f,{roughness:1});mat('asphalt',0x55585c,{roughness:1});mat('hroof',0x1d1f22);mat('steel',0xb8bec4,{roughness:0.3,metalness:0.6});mat('deck',0xb98b5e,{roughness:0.9});mat('glass',0x9fc4d8,{transparent:true,opacity:0.4,roughness:0.1,metalness:0.1});mat('door',0x7a4b2c);
+ mat('counter',0x3b4045);mat('white',0xf4f4f2);mat('woodD',0x8a5a3b);mat('sofa',0x5d7f8c);mat('bed',0xeee9e1);mat('tileD',0xc9d3d8);mat('dark',0x2b2f33);mat('vinyl',0xf7f7f4,{roughness:0.6});mat('drive',0xc2bfb8,{roughness:0.95});mat('rock',0xf4f3ef,{roughness:1});mat('pad',0xa8a59e,{roughness:0.95});mat('turf',0x5e9a3a,{roughness:1});mat('black',0x141516,{roughness:0.4,metalness:0.6});mat('soil',0x4a3626,{roughness:1});mat('shrub',0x4f7a35,{roughness:1});
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M.ground);ground.rotation.x=-Math.PI/2;ground.position.y=-0.52;ground.receiveShadow=true;scene.add(ground);
+ let root=null,G={},labels=[],garRoof=null;
+ mat('cab',0x6b4a30,{roughness:0.6});mat('cabW',0xf1efea,{roughness:0.5});mat('quartz',0xefede9,{roughness:0.3});mat('fabric',0x7b8085);mat('cushion',0x8d9297);mat('pillow',0xcbb79a);
+ mat('rug',0xd8d1c4,{roughness:1});mat('screen',0x0a0c0f,{roughness:0.15,metalness:0.3});mat('leaf',0x3f6b3a);mat('pot',0xe9e6e0,{roughness:0.7});mat('shade',0xf1e7d3,{roughness:0.9});mat('slat',0x1b1c1e,{roughness:0.55,metalness:0.2});
+ mat('oak',0xd9b88b,{roughness:0.6});mat('leather',0xa7744a,{roughness:0.45});mat('leatherC',0xb3825a,{roughness:0.45});mat('leatherB',0x1c1b1a,{roughness:0.4});mat('rose',0x5b321f,{roughness:0.5});
+ mat('bulb',0xfff3d6,{emissive:0xffe2a8,emissiveIntensity:0.8});
+ function box(g,x0,x1,y0,y1,z0,z1,m){
+  if(x1-x0<=0.001||y1-y0<=0.001||z1-z0<=0.001)return;
+  const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),M[m]);
+  b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+  if(m!=='glass'){b.castShadow=true;b.receiveShadow=true}
+  g.add(b);return b;
+ }
+ // wall along x (at z=c) or along z (at x=c), from a to b, with openings [s,e,sill,h,type]
+ function wall(g,ax,c,a,b,y0,h,t,ops,m){
+  const seg=(s,e,ya,yb,mm)=>ax==='x'?box(g,s,e,ya,yb,c-t/2,c+t/2,mm):box(g,c-t/2,c+t/2,ya,yb,s,e,mm);
+  let cur=a;
+  for(const [s,e,sill,oh,ty] of [...ops].sort((p,q)=>p[0]-q[0])){
+   seg(cur,s,y0,y0+h,m);
+   seg(s,e,y0,y0+sill,m);
+   seg(s,e,y0+sill+oh,y0+h,m);
+   if(ty==='w'||ty==='g'){seg(s,e,y0+sill,y0+sill+oh,'glass').scale.z=ax==='x'?0.3:1;
+    const f=0.18;seg(s,s+f,y0+sill,y0+sill+oh,'black');seg(e-f,e,y0+sill,y0+sill+oh,'black');seg(s,e,y0+sill,y0+sill+f,'black');seg(s,e,y0+sill+oh-f,y0+sill+oh,'black')}
+   if(ty==='d')seg(s,e,y0+sill,y0+sill+oh,'door').scale[ax==='x'?'z':'x']=0.4;
+   if(ty==='k'){seg(s,e,y0+sill,y0+sill+oh,'black').scale[ax==='x'?'z':'x']=0.4;   // plain black exterior door with a long steel pull
+    if(ax==='z'){const xo=c-t/2;box(g,xo-0.3,xo-0.12,y0+sill+2.6,y0+sill+5.2,e-0.5,e-0.42,'steel')}}
+   cur=e;
+  }
+  seg(cur,b,y0,y0+h,m);
+ }
+ function shell(g,W,D,y0,h,ex,m){
+  const t=0.5,q=t/2;
+  wall(g,'x',0,-q,W+q,y0,h,t,ex.f,m);wall(g,'x',D,-q,W+q,y0,h,t,ex.b,m);
+  wall(g,'z',0,q,D-q,y0,h,t,ex.l,m);wall(g,'z',W,q,D-q,y0,h,t,ex.r,m);
+ }
+ function floors(g,rs,y,list,lev){
+  rs.forEach(([n,x0,z0,x1,z1,f,area,lx,lz],i)=>{
+   const p=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),M[f]);p.rotation.x=-Math.PI/2;
+   p.position.set((x0+x1)/2,y+0.03+i*0.004,(z0+z1)/2);p.receiveShadow=true;g.add(p);
+   if(n)list.push({lev,t:n,s:Math.round(area||(x1-x0)*(z1-z0))+' sq ft',p:new THREE.Vector3(lx??(x0+x1)/2,y+1,lz??(z0+z1)/2)});
+  });
+ }
+ function pane(w,h){
+  const pg=new THREE.Group();pg.add(new THREE.Mesh(new THREE.BoxGeometry(w-0.12,h-0.2,0.08),M.glass));
+  for(const [x,y,a,b] of [[-w/2+0.05,0,0.1,h],[w/2-0.05,0,0.1,h],[0,h/2-0.05,w,0.1],[0,-h/2+0.05,w,0.1]]){const f=new THREE.Mesh(new THREE.BoxGeometry(a,b,0.12),M.black);f.position.set(x,y,0);f.castShadow=true;pg.add(f)}
+  return pg;
+ }
+ function furn(g,fs,y){for(const [x0,z0,x1,z1,h,m] of fs)box(g,x0,x1,y,y+h,z0,z1,m)}
+ function cyl(g,x,y0,y1,z,r0,r1,m){const c=new THREE.Mesh(new THREE.CylinderGeometry(r0,r1,y1-y0,24),M[m]);c.position.set(x,(y0+y1)/2,z);c.castShadow=true;c.receiveShadow=true;g.add(c);return c}
+ // oriented builder: u runs along the piece, d runs from its back (wall side) toward its front f ('+x','-x','+z','-z')
+ function ob(g,x0,z0,x1,z1,f){const ax=f[1]==='z',L=ax?x1-x0:z1-z0,Dp=ax?z1-z0:x1-x0,s=f[0]==='+',base=ax?(s?z0:z1):(s?x0:x1),o=ax?x0:z0;
+  return {L,Dp,b:(u0,u1,y0,y1,d0,d1,m)=>{const da=s?base+d0:base-d1,db=s?base+d1:base-d0;return ax?box(g,o+u0,o+u1,y0,y1,da,db,m):box(g,da,db,y0,y1,o+u0,o+u1,m)}}}
+ // fine interior details: furniture, kitchen cabinets and appliances
+ function detail(g,list){
+  for(const [k,...a] of list){
+   if(k==='cooktop'){const [x0,z0,x1,z1]=a;box(g,x0,x1,3.12,3.15,z0,z1,'screen');continue}
+   if(k==='ochair'){const [x,z]=a;box(g,x-1,x+1,0.05,0.15,z-0.1,z+0.1,'black');box(g,x-0.1,x+0.1,0.05,0.15,z-1,z+1,'black');box(g,x-0.08,x+0.08,0.15,1.5,z-0.08,z+0.08,'black');
+    box(g,x-0.85,x+0.85,1.5,1.8,z-0.85,z+0.85,'leatherB');box(g,x+0.75,x+0.95,1.8,4.1,z-0.85,z+0.85,'leatherB');box(g,x-0.6,x+0.6,2.4,2.5,z-0.95,z-0.85,'black');box(g,x-0.6,x+0.6,2.4,2.5,z+0.85,z+0.95,'black');continue}
+   if(k==='eames'){const [x,z,ry]=a,e=new THREE.Group();e.position.set(x,0,z);e.rotation.y=ry;g.add(e);
+    const bx=(w,h,d,px,py,pz,m,rz=0)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M[m]);q.position.set(px,py,pz);q.rotation.z=rz;q.castShadow=true;e.add(q)};
+    bx(2.4,0.12,0.18,0,0.08,0,'black');bx(0.18,0.12,2.4,0,0.08,0,'black');bx(0.15,1,0.15,0,0.6,0,'black');
+    bx(2.5,0.15,2.6,0.1,1.2,0,'rose',0.12);bx(2.3,0.35,2.4,0.15,1.45,0,'leatherB',0.12);
+    bx(0.15,2.6,2.6,-1.25,2.55,0,'rose',-0.35);bx(0.35,2.4,2.4,-1.05,2.6,0,'leatherB',-0.35);
+    bx(1.9,0.15,0.35,0.05,2.05,1.3,'leatherB');bx(1.9,0.15,0.35,0.05,2.05,-1.3,'leatherB');
+    bx(1.6,0.12,0.15,2.9,0.08,0,'black');bx(0.15,0.12,1.6,2.9,0.08,0,'black');bx(0.12,0.7,0.12,2.9,0.45,0,'black');
+    bx(1.9,0.12,2.1,2.9,0.85,0,'rose');bx(1.8,0.3,2,2.9,1.05,0,'leatherB');continue}
+   if(k==='rug'){const [x0,z0,x1,z1]=a;box(g,x0,x1,0.05,0.08,z0,z1,'rug');continue}
+   if(k==='coffee'){const [x0,z0,x1,z1]=a;box(g,x0,x1,1.2,1.35,z0,z1,'cab');box(g,x0+0.4,x1-0.4,0.05,1.2,z0+0.35,z1-0.35,'black');continue}
+   if(k==='table'){const [x0,z0,x1,z1]=a;box(g,x0,x1,2.4,2.55,z0,z1,'cab');for(const x of [x0+0.3,x1-0.5])for(const z of [z0+0.3,z1-0.5])box(g,x,x+0.2,0,2.4,z,z+0.2,'black');continue}
+   if(k==='stool'){const [x,z]=a;box(g,x-0.5,x+0.5,0,0.05,z-0.5,z+0.5,'black');box(g,x-0.07,x+0.07,0,2.4,z-0.07,z+0.07,'black');box(g,x-0.4,x+0.4,0.9,0.95,z-0.4,z+0.4,'black');cyl(g,x,2.4,2.6,z,0.65,0.6,'cab');continue}
+   if(k==='pendant'){const [x,z]=a;box(g,x-0.02,x+0.02,6.6,9,z-0.02,z+0.02,'black');cyl(g,x,6.0,6.6,z,0.15,0.6,'black');cyl(g,x,5.95,6.05,z,0.25,0.25,'bulb');continue}
+   if(k==='stick'){const [x,z]=a;cyl(g,x,0,0.06,z,0.4,0.4,'black');box(g,x-0.07,x+0.07,0.06,6.2,z-0.07,z+0.07,'black');box(g,x-0.04,x+0.04,0.4,6.0,z-0.09,z+0.09,'bulb');continue}
+   if(k==='lamp'){const [x,z]=a;box(g,x-0.4,x+0.4,0,0.08,z-0.4,z+0.4,'black');box(g,x-0.05,x+0.05,0,5.2,z-0.05,z+0.05,'black');cyl(g,x,5,5.9,z,0.55,0.7,'shade');continue}
+   if(k==='plant'){const [x,z]=a;cyl(g,x,0,1.5,z,0.55,0.45,'pot');for(const [dx,dy,dz,r] of [[0,2.6,0,0.9],[0.4,3.3,0.2,0.65],[-0.35,3.1,-0.3,0.6],[0.1,3.9,-0.1,0.5]]){const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),M.leaf);m.position.set(x+dx,dy,z+dz);m.castShadow=true;g.add(m)}continue}
+   const [x0,z0,x1,z1,f,extra,m2]=a,{L,Dp,b}=ob(g,x0,z0,x1,z1,f);
+   if(k==='sofa'){const lt=extra==='leather',fb=lt?'leather':'fabric',cu=lt?'leatherC':'cushion';b(0.3,L-0.3,0,0.35,0.3,Dp-0.3,'black');b(0,L,0.35,1.35,0,Dp,fb);b(0,L,1.35,2.75,0,0.8,fb);
+    b(0,0.55,1.35,2.15,0.8,Dp,fb);b(L-0.55,L,1.35,2.15,0.8,Dp,fb);
+    const n=Math.max(2,Math.round((L-1.1)/2.3)),w=(L-1.1)/n;
+    for(let i=0;i<n;i++){b(0.55+i*w+0.03,0.55+(i+1)*w-0.03,1.35,1.8,0.8,Dp-0.05,cu);b(0.55+i*w+0.03,0.55+(i+1)*w-0.03,1.8,2.65,0.8,1.3,cu)}
+    b(0.7,1.8,1.8,2.7,1.3,1.55,'pillow');b(L-1.8,L-0.7,1.8,2.7,1.3,1.55,'pillow');continue}
+   if(k==='chair'){for(const u of [0.1,L-0.25])for(const d of [0.1,Dp-0.25])b(u,u+0.15,0,1.5,d,d+0.15,'black');b(0,L,1.5,1.65,0,Dp,'fabric');b(0,L,1.65,2.9,0,0.15,'black');continue}
+   if(k==='tv'){b(0.2,L-0.2,0,0.3,0.2,Dp-0.2,'black');b(0,L,0.3,1.8,0,Dp,m2||'cab');for(let i=1;i<4;i++)b(i*L/4-0.02,i*L/4+0.02,0.35,1.75,Dp,Dp+0.02,'black');
+    const tw=Math.min(L-0.6,extra||5.4);b(L/2-tw/2,L/2+tw/2,3.3,3.3+tw*0.5625,0.05,0.22,'screen');b(L/2-1.4,L/2+1.4,1.8,2.05,0.3,0.7,'black');continue}
+   const doors=(y0,y1,hy,step)=>{const n=Math.max(1,Math.round(L/step));for(let i=1;i<n;i++)b(i*L/n-0.02,i*L/n+0.02,y0,y1,Dp,Dp+0.015,'black');
+    for(let i=0;i<n;i++)b((i+0.5)*L/n-0.4,(i+0.5)*L/n+0.4,hy,hy+0.06,Dp,Dp+0.08,'black')};
+   if(k==='base'){b(0,L,0,0.35,0,Dp-0.25,'black');b(0,L,0.35,2.95,0,Dp,'cab');b(0,L,2.95,3.1,0,Dp+0.08,'quartz');b(0,L,2.3,2.33,Dp,Dp+0.015,'black');doors(0.35,2.3,2.55,2);continue}
+   if(k==='upper'){b(0,L,4.6,7.6,0,Dp,'cabW');doors(4.6,7.6,4.75,1.6);continue}
+   if(k==='pantry'){b(0,L,0,0.35,0,Dp-0.25,'black');b(0,L,0.35,7.6,0,Dp,'cab');b(L/2-0.02,L/2+0.02,0.35,7.6,Dp,Dp+0.015,'black');b(L/2-0.2,L/2-0.14,3,5,Dp,Dp+0.08,'black');b(L/2+0.14,L/2+0.2,3,5,Dp,Dp+0.08,'black');continue}
+   if(k==='sink'){const uc=extra;b(uc-1.1,uc+1.1,3.1,3.13,0.35,Dp-0.35,'steel');b(uc-1,uc+1,3.11,3.14,0.45,Dp-0.45,'dark');b(uc-0.05,uc+0.05,3.1,4.3,0.15,0.27,'black');b(uc-0.05,uc+0.05,4.2,4.3,0.15,0.95,'black');continue}
+   if(k==='range'){b(0,L,0,2.95,0,Dp,'steel');b(0.1,L-0.1,2.95,3.0,0.1,Dp-0.05,'screen');b(0.4,L-0.4,0.7,2.0,Dp,Dp+0.02,'screen');b(0.3,L-0.3,2.25,2.33,Dp,Dp+0.14,'black');continue}
+   if(k==='hood'){b(0,L,5.9,6.4,0,Dp,'black');b(L/2-0.7,L/2+0.7,6.4,9,0,1,'black');continue}
+   if(k==='fridge'){b(0,L,0,7.2,0,Dp,'steel');b(L/2-0.02,L/2+0.02,2.2,7.1,Dp,Dp+0.02,'dark');b(0,L,2.18,2.22,Dp,Dp+0.02,'dark');
+    b(L/2-0.3,L/2-0.22,3,6.5,Dp,Dp+0.15,'black');b(L/2+0.22,L/2+0.3,3,6.5,Dp,Dp+0.15,'black');b(L/2-0.8,L/2+0.8,1.85,1.93,Dp,Dp+0.15,'black');continue}
+   if(k==='tallcab'){b(0,L,0,0.35,0,Dp-0.2,'black');b(0,L,0.35,extra,0,Dp,'oak');const n=Math.max(1,Math.round(L/2));
+    for(let i=1;i<n;i++)b(i*L/n-0.02,i*L/n+0.02,0.35,extra,Dp,Dp+0.015,'dark');b(0,L,2.6,2.63,Dp,Dp+0.015,'dark');b(0,L,extra-1.6,extra-1.57,Dp,Dp+0.015,'dark');
+    for(let i=0;i<n;i++){const u=(i+(i%2?0.12:0.88))*L/n;b(u-0.04,u+0.04,3.2,5.6,Dp,Dp+0.1,'black')}continue}
+   if(k==='desk'){b(0,L,2.45,2.6,0,Dp,'oak');b(0.1,0.25,0,2.45,0.1,Dp-0.1,'oak');b(L-0.25,L-0.1,0,2.45,0.1,Dp-0.1,'oak');b(L-2.2,L-0.25,1.7,2.45,0.1,Dp-0.1,'oak');b(L-2.2,L-0.25,2.05,2.08,Dp-0.1,Dp-0.08,'dark');
+    // three monitors on an arm: center one flat, side ones angled in
+    const c=L/2,mw=2.35,yb=3.35,mh=1.35,dm=0.7;b(c-0.15,c+0.15,2.6,yb+0.5,dm-0.25,dm-0.05,'black');
+    const hx=f[1]==='z',sg=f[0]==='+'?1:-1,base=hx?(sg>0?z0:z1):(sg>0?x0:x1),o=hx?x0:z0;
+    for(const k2 of [-1,0,1]){const m=new THREE.Mesh(new THREE.BoxGeometry(mw,mh,0.08),M.screen),fr=new THREE.Mesh(new THREE.BoxGeometry(mw+0.08,mh+0.08,0.06),M.black);
+     const gg=new THREE.Group();gg.add(fr);m.position.z=0.04;gg.add(m);const off=k2*mw*0.97,dd=dm+(k2?0.35:0);
+     if(hx)gg.position.set(o+c+off,yb+mh/2,base+sg*dd);else gg.position.set(base+sg*dd,yb+mh/2,o+c+off);
+     gg.rotation.y=(hx?(sg>0?0:Math.PI):(sg>0?Math.PI/2:-Math.PI/2))+k2*0.42*(hx?-sg:sg);gg.traverse(q=>q.castShadow=true);g.add(gg)}
+    b(c-1.1,c+1.1,2.6,2.66,1.25,1.95,'dark');b(c+1.4,c+1.75,2.6,2.66,1.35,1.85,'dark');continue}
+   if(k==='island'){b(0,L,0,0.35,0.2,Dp-1.2,'black');b(0,L,0.35,2.95,0,Dp-1,'cab');b(-0.1,L+0.1,2.95,3.12,0,Dp,'quartz');b(-0.1,0.05,0,2.95,0,Dp,'quartz');b(L-0.05,L+0.1,0,2.95,0,Dp,'quartz');continue}
+  }
+ }
+ // black slat feature wall on the outside: vertical slats, broken only by window openings
+ function slats(g0,v,gu){const H=v.up?17.5:9.5,sw=0.16,gap=0.42,dep=0.28,t=0.25,{W,D}=v;
+  for(const [side,a,b] of v.slats){const ops=[...(v.ext[side]||[]).map(o=>[o[0],o[1],o[2],o[2]+o[3]]),...(v.up?(v.uext[side]||[]).map(o=>[o[0],o[1],9.5+o[2],9.5+o[2]+o[3]]):[])];
+   for(let p=a+sw/2;p<=b-sw/2+0.001;p+=gap){let rs=[[0,H]];
+    for(const o of ops)if(p>o[0]-0.1&&p<o[1]+0.1)rs=rs.flatMap(([y0,y1])=>[[y0,Math.min(y1,o[2]-0.05)],[Math.max(y0,o[3]+0.05),y1]]);
+    for(const [ya,yb] of rs)for(const [y0,y1,g] of v.up?[[ya,Math.min(yb,8.5),g0],[Math.max(ya,8.5),yb,gu]]:[[ya,yb,g0]]){if(y1-y0<0.1)continue;
+     if(side==='b')box(g,p-sw/2,p+sw/2,y0,y1,D+t,D+t+dep,'slat');else if(side==='f')box(g,p-sw/2,p+sw/2,y0,y1,-t-dep,-t,'slat');
+     else if(side==='l')box(g,-t-dep,-t,y0,y1,p-sw/2,p+sw/2,'slat');else box(g,W+t,W+t+dep,y0,y1,p-sw/2,p+sw/2,'slat')}}}}
+
+ // ---- your lot: traced from the city's 2023 aerial and parcel map (approximate) ----
+ // u = feet back from the Willis Ave property line, v = feet south of the alley (north) line
+ const LOT={poly:[[0,0],[0,57],[150,57],[193,0]],house:[[82,122,8,52,'z'],[122,138,8,39,'x']],patio:[122,138,39,52],garage:[150,170,0,26],storage:[[170,0],[192,0],[170,29.2]],U0:24,N:4,walk:[27.5,32.5],front:20,cu:96.5,cv:28.5};
+ const lw=(u,v,y=0)=>new THREE.Vector3(LOT.cu-u,y,v-LOT.cv);
+ let lotG=null;
+ function gable(g,x0,x1,z0,z1,h,alongX){
+  box(g,x0,x1,0,h,z0,z1,'stucco');
+  const a=alongX?z1-z0:x1-x0,p=5/12,sh=new THREE.Shape([new THREE.Vector2(-1.5,-1.5*p),new THREE.Vector2(a/2,a/2*p),new THREE.Vector2(a+1.5,-1.5*p)]);
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:(alongX?x1-x0:z1-z0)+3,bevelEnabled:false}),M.hroof);m.castShadow=true;m.receiveShadow=true;
+  if(alongX){m.rotation.y=Math.PI/2;m.position.set(x0-1.5,h,z1)}else m.position.set(x0,h,z0-1.5);
+  g.add(m);
+ }
+ function buildLot(){
+  if(lotG){scene.remove(lotG);lotG.traverse(o=>o.geometry&&o.geometry.dispose());lotG=null}
+  if(state.site!=='lot')return;
+  lotG=new THREE.Group();scene.add(lotG);
+  const sh=new THREE.Shape(LOT.poly.map(([u,v])=>{const w=lw(u,v);return new THREE.Vector2(w.x,-w.z)}));
+  const lawn=new THREE.Mesh(new THREE.ShapeGeometry(sh),M.pad);lawn.rotation.x=-Math.PI/2;lawn.position.y=-0.5;lawn.receiveShadow=true;lotG.add(lawn);
+  const pl=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(LOT.poly.map(([u,v])=>lw(u,v,-0.4))),new THREE.LineBasicMaterial({color:0xffffff}));lotG.add(pl);
+  const dash=(a,b,c)=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineDashedMaterial({color:c,dashSize:2,gapSize:1.5}));l.computeLineDistances();lotG.add(l)};
+  dash(lw(LOT.front,0,-0.35),lw(LOT.front,57,-0.35),0xe0452b);
+  dash(lw(LOT.front,LOT.N,-0.35),lw(LOT.house[0][0],LOT.N,-0.35),0xf2c94c);
+  // street, sidewalk, alley
+  const st=(x0,x1,z0,z1,m,y=-0.49)=>box(lotG,x0,x1,-0.6,y,z0,z1,m);
+  st(LOT.cu,LOT.cu+10,-120,120,'path');st(LOT.cu+10,LOT.cu+50,-120,120,'asphalt',-0.5);st(-120,LOT.cu,-LOT.cv-20,-LOT.cv,'asphalt',-0.5);
+  // your house, roughly
+  for(const [u0,u1,v0,v1,ax] of LOT.house){const a=lw(u1,v0),b=lw(u0,v1);gable(lotG,a.x,b.x,a.z,b.z,10,ax==='x')}
+  // 8 ft walkway along the north side of the house, and the detached garage off the alley
+  // detached garage, 26 ft long from the alley door so a truck fits, with an office on top, no bathroom.
+  // garage door faces the house; the office stair runs along the south side up to a landing and door
+  {const [u0,u1,v0,v1]=LOT.garage,og=new THREE.Group();lotG.add(og);
+   const B=(x0,x1,y0,y1,z0,z1,m,g=lotG)=>{const p=lw(x1,z0),q=lw(x0,z1);return box(g,p.x,q.x,y0,y1,p.z,q.z,m)};
+   const LW=(ax,c,a,b,y0,y1,t,ops,m)=>{const seg=(x,e,ya,yb,mm)=>ax==='u'?B(x,e,ya,yb,c-t/2,c+t/2,mm,og):B(c-t/2,c+t/2,ya,yb,x,e,mm,og);
+    let cur=a;for(const [x,e,sill,oh,ty] of ops){seg(cur,x,y0,y1,m);seg(x,e,y0,y0+sill,m);seg(x,e,y0+sill+oh,y1,m);
+     if(ty==='w'){seg(x,e,y0+sill,y0+sill+oh,'glass');const f=0.18;seg(x,x+f,y0+sill,y0+sill+oh,'black');seg(e-f,e,y0+sill,y0+sill+oh,'black');seg(x,e,y0+sill,y0+sill+f,'black');seg(x,e,y0+sill+oh-f,y0+sill+oh,'black')}
+     else seg(x,e,y0+sill,y0+sill+oh,'black');cur=e}
+    seg(cur,b,y0,y1,m)};
+   B(u0,u1,-0.5,9.6,v0,v1,'stucco');                                          // garage, with the office floor on top
+   for(let k=0;k<4;k++)B(u0+2,u1-2,-0.5+k*2,1.45+k*2,v0-0.15,v0+0.02,'black');  // 16 ft sectional garage door on the alley
+   B(u0-0.15,u0+0.02,-0.5,6.5,v1-4,v1-1,'black');B(u0-0.3,u0-0.15,2.6,3.4,v1-3.8,v1-3.6,'steel'); // side door facing the house
+   const fy=9.6,top=18;
+   B(u0+0.5,u1-0.5,fy,fy+0.03,v0+0.5,v1-0.5,'wood',og);                       // office floor
+   LW('u',v0+0.25,u0,u1,fy,top,0.5,[],'stucco');                               // alley wall, solid
+   LW('u',v1-0.25,u0,u1,fy,top,0.5,[[152.5,160.5,2.5,4.5,'w'],[165,168,0,7.2,'d']],'stucco'); // south wall: window + office door
+   LW('v',u0+0.25,v0+0.5,v1-0.5,fy,top,0.5,[[6,20,2.6,4.9,'w']],'stucco');     // wall facing the house: big window, sill at desk height: big window
+   LW('v',u1-0.25,v0+0.5,v1-0.5,fy,top,0.5,[],'stucco');                        // back wall, solid
+   // office furniture
+   {const oi=new THREE.Group();oi.position.set(LOT.cu,fy,-LOT.cv);oi.scale.x=-1;og.add(oi);   // local x = u, z = v
+    detail(oi,[['tallcab',150.5,0.5,169.5,2.6,'+z',8.35],
+     ['rug',156,7,166.5,19.5],['tv',168,8.5,169.5,17.5,'-x',7.3,'oak'],['sofa',157,9,160,17,'+x','leather'],['coffee',161.2,11.2,163.4,14.8],
+     ['desk',150.5,9,153.1,17,'+x'],['ochair',154.6,13],['eames',152.9,22.7,0.56],['stick',169,25]])}
+   labels.push({lev:'office',t:'Office',s:'about 520 sq ft, no bathroom',p:lw(160,13,fy+1),g:lotG});
+   // gable roof (hidden in the "Office inside" view)
+   garRoof=new THREE.Group();lotG.add(garRoof);
+   {const a=lw(u1,v0),b=lw(u0,v1),aa=b.z-a.z,p=5/12,sh=new THREE.Shape([new THREE.Vector2(-1.5,-1.5*p),new THREE.Vector2(aa/2,aa/2*p),new THREE.Vector2(aa+1.5,-1.5*p)]);
+    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:(b.x-a.x)+3,bevelEnabled:false}),M.hroof);m.castShadow=true;m.receiveShadow=true;
+    m.rotation.y=Math.PI/2;m.position.set(a.x-1.5,top,b.z);garRoof.add(m);
+    const tri=new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(aa/2,aa/2*p),new THREE.Vector2(aa,0)]);
+    for(const x of [a.x,b.x-0.5]){const t=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:0.5,bevelEnabled:false}),M.stucco);t.rotation.y=Math.PI/2;t.position.set(x,top,b.z);garRoof.add(t)}}
+   // outdoor stair on the south side: 14 risers up to a landing at the office door
+   const rise=(fy+0.5)/14;
+   for(let i=1;i<=13;i++)B(151.5+i-1,152.55+i-1,-0.5+i*rise-0.2,-0.5+i*rise,v1+0.1,v1+3.6,'black');
+   B(164.5,168.5,fy-0.4,fy,v1+0.1,v1+3.6,'black');
+   for(const x of [151.6,164.6,168.3])B(x,x+0.2,-0.5,fy+3.5,v1+3.4,v1+3.6,'black');
+   B(164.5,168.5,fy+3.4,fy+3.6,v1+3.4,v1+3.6,'black');B(168.3,168.5,fy+3.4,fy+3.6,v1+0.1,v1+3.6,'black');
+   {const A=lw(152,v1+3.5),C=lw(164.5,v1+3.5),L=Math.hypot(C.x-A.x,fy-0.6),r=new THREE.Mesh(new THREE.BoxGeometry(L,0.2,0.2),M.black);
+    r.position.set((A.x+C.x)/2,(0.4+fy)/2+3.2,A.z);r.rotation.z=Math.atan2(fy-0.6,C.x-A.x);lotG.add(r)}}
+  // front of the house: black double doors up 4 steps, concrete porch, concrete flower beds and two bay windows
+  {const F=LOT.house[0][0],v0=LOT.house[0][2],v1=LOT.house[0][3],c=(v0+v1)/2,r=0.58,top=-0.5+4*r;
+   const bx=(u0,u1,y0,y1,a,b,m)=>{const p=lw(u1,a),q=lw(u0,b);box(lotG,p.x,q.x,y0,y1,p.z,q.z,m)};
+   bx(F-6,F,-0.5,top,c-4.5,c+4.5,'path');                       // porch, a little wider than the doors
+   for(let k=0;k<3;k++)bx(F-9+k,F-6,-0.5,-0.5+(k+1)*r,c-3.5,c+3.5,'path'); // 3 steps + porch = 4 risers
+   bx(F-0.15,F,top,top+7.6,c-3.1,c-0.04,'black');bx(F-0.15,F,top,top+7.6,c+0.04,c+3.1,'black'); // door leaves
+   bx(F-0.2,F,top+7.6,top+8,c-3.4,c+3.4,'black');bx(F-0.2,F,top,top+8,c-3.4,c-3.1,'black');bx(F-0.2,F,top,top+8,c+3.1,c+3.4,'black');
+   for(const s of [-1,1])bx(F-0.4,F-0.15,top+3,top+4.5,c+s*0.35-0.08,c+s*0.35+0.08,'steel');
+   for(const [a,b] of [[v0+0.3,c-4.5],[c+4.5,v1-0.3]]){
+    bx(F-4,F,-0.5,1.5,a,b,'path');bx(F-3.6,F,1.5,1.55,a+0.4,b-0.4,'soil');
+    for(let z=a+1.5;z<b-1;z+=2.6)bx(F-3,F-1.2,1.5,2.9+((z*7)%3)*0.25,z-0.8,z+0.8,'shrub');
+    // large window centered on this bed, flush with the wall
+    {const m=(a+b)/2,y0=top+1.8,y1=top+7.3,A=lw(F-0.1,m),g=pane(8,y1-y0);g.position.set(A.x,(y0+y1)/2,A.z);g.rotation.y=Math.PI/2;lotG.add(g);
+     bx(F-0.45,F,y0-0.25,y0,m-4.3,m+4.3,'trim')}
+   }}
+  // storage room attached to the garage, filling the triangle corner of the lot
+  {const pts=LOT.storage.map(([u,vv])=>lw(u,vv)),sh=new THREE.Shape(pts.map(q=>new THREE.Vector2(q.x,-q.z)));
+   const mk=(d,m,y)=>{const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false}),M[m]);me.rotation.x=-Math.PI/2;me.position.y=y;me.castShadow=me.receiveShadow=true;lotG.add(me)};
+   mk(8.5,'stucco',-0.5);mk(0.5,'hroof',8)}
+  // raised concrete patio cut into the back south corner of the house, steps down toward the garage
+  {const [u0,u1,v0,v1]=LOT.patio,B=(a,b,y0,y1,c,d,m)=>{const p=lw(b,c),q=lw(a,d);box(lotG,p.x,q.x,y0,y1,p.z,q.z,m)},s0=v0+3,s1=v0+7;
+   B(u0,u1,-0.5,2.5,v0,v1+0.01,'path');
+   for(let k=0;k<3;k++)B(u1,u1+3-k,-0.5,0.25+k*0.75,s0,s1,'path')}
+  const v=V[state.v],back=LOT.U0+v.D,wide=v.W+wdep(v),lab=(t,s,p)=>labels.push({lev:'lot',t,s,p,g:lotG});
+  // 8 ft white vinyl fence on the property lines, closing across the 20 ft line in front; 2-car driveway and turf in the front 20 ft
+  {const fz=LOT.front,sEdge=v.up?LOT.N+v.W:LOT.walk[0]+0.5;
+   const fence=(u1,a,u2,b)=>{const A=lw(u1,a),B=lw(u2,b),L=Math.hypot(B.x-A.x,B.z-A.z);if(L<0.5)return;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(L,8,0.2),M.vinyl);m.position.set((A.x+B.x)/2,3.5,(A.z+B.z)/2);m.rotation.y=Math.atan2(-(B.z-A.z),B.x-A.x);m.castShadow=m.receiveShadow=true;lotG.add(m);
+    const n=Math.max(1,Math.round(L/8));for(let i=0;i<=n;i++){const t=i/n,p=new THREE.Mesh(new THREE.BoxGeometry(0.45,8.4,0.45),M.vinyl);p.position.set(A.x+(B.x-A.x)*t,3.7,A.z+(B.z-A.z)*t);p.castShadow=true;lotG.add(p)}};
+   const wc=193-29.2*43/57;
+   fence(fz,0,LOT.garage[0],0);fence(wc,29.2,150,57);fence(150,57,fz,57);fence(fz,57,fz,sEdge+4);
+   // 4 ft gate just south of the ADU, with a short walk to it from the driveway
+   {const p=lw(fz+0.1,sEdge+0.25),q=lw(fz-0.1,sEdge+3.75);box(lotG,p.x,q.x,-0.3,7.2,p.z,q.z,'vinyl');const h=lw(fz-0.25,sEdge+3.2),h2=lw(fz-0.1,sEdge+3.4);box(lotG,h.x,h2.x,3.2,3.9,h.z,h2.z,'black');for(const w of [sEdge,sEdge+4]){const a=lw(fz+0.3,w-0.3),b=lw(fz-0.3,w+0.3);box(lotG,a.x,b.x,-0.5,8,a.z,b.z,'vinyl')}if(sEdge+4>20){const a=lw(fz,20),b=lw(fz-5,sEdge+4.5);box(lotG,a.x,b.x,-0.5,-0.455,a.z,b.z,'drive')}}fence(fz,0,fz,sEdge);
+   {const p=lw(fz,0.3),q=lw(0,20);box(lotG,p.x,q.x,-0.5,-0.46,p.z,q.z,'drive')}
+   {const p=lw(fz,20),q=lw(0,57);box(lotG,p.x,q.x,-0.5,-0.47,p.z,q.z,'turf')}}
+  // yard: turf south of the front steps; everywhere else is 4 × 6 ft concrete slabs with thin white-rock joints between them
+  {const F=LOT.house[0][0],c=(LOT.house[0][2]+LOT.house[0][3])/2,j=0.35,cut=w=>193-w*43/57;
+   {const p=lw(F-4,c+4.5),q=lw(0,57);box(lotG,p.x,q.x,-0.5,-0.47,p.z,q.z,'turf')}
+   for(let w=4;w<57;w+=4){const p=lw(cut(w),w-j/2),q=lw(LOT.front,w+j/2);box(lotG,p.x,q.x,-0.5,-0.485,p.z,q.z,'rock')}
+   for(let u=24;u<193;u+=6){const e=Math.min(57,(193-u)*57/43);if(e<=0.5)continue;const p=lw(u+j/2,0),q=lw(u-j/2,e);box(lotG,p.x,q.x,-0.5,-0.485,p.z,q.z,'rock')}}
+  lab('Willis Ave','street',lw(-30,30,1));
+  lab('Alley','',lw(130,-10,1));
+  // patio between the ADU and the house: fire pit lounge and an outdoor dining table for 6
+  {const B=(u0,u1,y0,y1,v0,v1,m)=>{const p=lw(u1,v0),q=lw(u0,v1);return box(lotG,p.x,q.x,y0,y1,p.z,q.z,m)};
+   // kept north of the front steps so the walk to the front door stays open, with a 4 ft walk past the flower bed to the side yard
+   if(back+4+18<=74){const pu0=back+4,pu1=74,vm=13.5,du=pu0+4.2,fu=pu1-5.8;
+   B(pu0,pu1,-0.5,-0.35,5,22,'deck');
+   // dining at the ADU end: table runs across the patio, 3 chairs a side
+   B(du-1.75,du+1.75,2.35,2.5,vm-3.75,vm+3.75,'woodD');
+   for(const [dx,dv] of [[-1.4,-3.3],[1.2,-3.3],[-1.4,3.1],[1.2,3.1]])B(du+dx,du+dx+0.2,-0.35,2.35,vm+dv,vm+dv+0.2,'black');
+   for(const dv of [-2.6,0,2.6])for(const sd of [-1,1]){const a=du+sd*2.05,b=du+sd*3.55,s0=Math.min(a,b),s1=Math.max(a,b),bk=sd<0?s0:s1-0.12;
+    B(s0,s1,1.2,1.5,vm+dv-0.8,vm+dv+0.8,'black');B(bk,bk+0.12,1.5,3.2,vm+dv-0.8,vm+dv+0.8,'black');
+    for(const ev of [-0.7,0.6])B(s0+0.1,s0+0.2,-0.35,1.2,vm+dv+ev,vm+dv+ev+0.1,'black'),B(s1-0.2,s1-0.1,-0.35,1.2,vm+dv+ev,vm+dv+ev+0.1,'black')}
+   // fire pit at the house end with four lounge chairs
+   {const c=lw(fu,vm),pit=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,1.4,32),M.dark);pit.position.set(c.x,0.35,c.z);pit.castShadow=true;lotG.add(pit);
+    const fire=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,0.1,24),new THREE.MeshBasicMaterial({color:0xff7a1a}));fire.position.set(c.x,1.08,c.z);lotG.add(fire);
+    for(let k=0;k<4;k++){const ang=k*Math.PI/2+Math.PI/4,cu=fu+Math.cos(ang)*4.6,cv=vm+Math.sin(ang)*4.6,ch=new THREE.Group(),p=lw(cu,cv);
+     const seat=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.9,2.2),M.sofa);seat.position.y=0.1;const bk=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.8,0.5),M.sofa);bk.position.set(0,0.9,1.1);
+     for(const m of [seat,bk]){m.castShadow=true;ch.add(m)}ch.position.set(p.x,0,p.z);ch.rotation.y=Math.atan2(p.x-c.x,p.z-c.z);lotG.add(ch)}}
+   lab('Patio','fire pit + dining for 6',lw((pu0+pu1)/2,vm,9));}}
+  // privacy trees along the north (alley) fence, from behind the ADU to the garage
+  {const tm=M.tree||mat('tree',0x2f5d34);
+   const lastU=back+3+6*Math.floor((LOT.garage[0]-3-back-3)/6);
+   for(let u=back+3;u<lastU;u+=6){const p=lw(u,1.8);
+    const t=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.3,3,8),M.woodD);t.position.set(p.x,1,p.z);lotG.add(t);
+    const f=new THREE.Mesh(new THREE.CylinderGeometry(1.5,2,11,12),tm);f.position.set(p.x,8,p.z);f.castShadow=true;lotG.add(f);
+    const top=new THREE.Mesh(new THREE.ConeGeometry(1.5,2.5,12),tm);top.position.set(p.x,14.75,p.z);top.castShadow=true;lotG.add(top)}
+   lab('Privacy trees','along the alley fence',lw(back+40,1.8,17));
+   {const B=(u0,u1,y0,y1,v0,v1,m)=>{const p=lw(u1,v0),q=lw(u0,v1);return box(lotG,p.x,q.x,y0,y1,p.z,q.z,m)};
+    for(const u of [lastU-2,lastU+2])B(u-0.3,u+0.3,-0.5,8,-0.3,0.3,'vinyl');B(lastU+1.2,lastU+1.4,3.2,3.9,0.1,0.35,'black');
+    lab('Alley door','',lw(lastU,2,9))}}
+  lab('ADU',v.up?'two story':'one story',lw(LOT.U0+v.D/2,LOT.N+wide/2,17));
+  lab('Your house','approx.',lw(110,30,18));
+  lab('Office over garage','about 520 sq ft, no bathroom',lw(160,13,23));
+  lab('Office stair','south side',lw(157,30,8));
+  lab('Garage door','16 ft, on the alley',lw(160,-3,5));lab('Garage','20 wide × 26 ft long for a truck',lw(160,13,4));
+  lab('Side door','',lw(LOT.garage[0]-2,19.5,4));
+  lab('Raised patio','',lw(128,44,8));
+  lab('2-car driveway','',lw(10,10,1));
+  if(v.up)lab('Gate','',lw(LOT.front-2,LOT.N+v.W+2,10));else{lab('Gate','in line with the front door',lw(LOT.front-2,LOT.walk[0]+2.5,10));
+  {const p=lw(73,LOT.walk[0]),q=lw(LOT.front,LOT.walk[1]);box(lotG,p.x,q.x,-0.5,-0.4,p.z,q.z,'path');lab('Main walk','straight to the front door',lw(LOT.front+12,(LOT.walk[0]+LOT.walk[1])/2,2))}}
+  lab('8 ft walkway','',lw(125,4,1));
+  lab('Front fence','on the 20 ft line',lw(LOT.front,52,1));
+  lab('4 ft line','ADU north wall on it',lw(LOT.U0+v.D+30,1,1));
+  lab('South yard','entrance side',lw(LOT.U0+v.D/2+6,LOT.N+wide+(57-LOT.N-wide)/2+4,1));
+  lab('About '+Math.round(LOT.house[0][0]-back)+' ft','ADU to your house',lw((back+LOT.house[0][0])/2,LOT.N+6,1));
+ }
+ function build(reset=true){
+  if(root){scene.remove(root);root.traverse(o=>o.geometry&&o.geometry.dispose())}
+  const v=V[state.v],{W,D,Du}=v;
+  root=new THREE.Group();scene.add(root);
+  if(state.site==='lot'){root.rotation.y=Math.PI/2;root.position.set(LOT.cu-LOT.U0-D,0,LOT.N+W-LOT.cv)}else root.position.set(-W/2,0,-D/2);
+  G={};for(const k of ['main','slab','up','roof','stair','site'])root.add(G[k]=new THREE.Group());
+  labels=[];buildLot();
+  // site + foundation
+  box(G.site,-0.4,W+0.4,-0.5,0,-0.4,D+0.4,'slab');
+  // patio and walk on the south yard side; walk to the foot of the stair on the house side
+  let sl=null;{const o=v.ext.l.find(o=>o[4]==='s'||o[4]==='k');if(o)sl={x:0,s:o[0],e:o[1],k:o[4]==='k'};for(const wg of v.wings||[]){const q=(wg.ext.l||[]).find(o=>o[4]==='s');if(q&&!sl)sl={x:wg.box[0],s:q[0],e:q[1]}}}
+  const mid=(sl.s+sl.e)/2,xl=v.xl??W,xb=xl-16.5;
+  box(G.site,sl.x-8,sl.x-0.4,-0.5,-0.4,sl.s-1,sl.e+1,'path');box(G.site,sl.x-16,sl.x-8,-0.5,-0.45,mid-2,mid+2,'path');
+  // main floor
+  const H1=v.up?8.5:9;shell(G.main,W,D,0,H1,v.ext,'stucco');
+  for(const [ax,c,a,b,ops] of v.int)wall(G.main,ax,c,a,b,0,v.up?8.5:8.6,0.33,ops,'inner');
+  floors(G.main,v.rooms,0,labels,'main');furn(G.main,v.furn,0);detail(G.main,v.det||[]);if(v.slats)slats(G.main,v,G.up);
+  // sliding glass wall entrance: 4 panels on staggered tracks, stacked to one side when open
+  if(!sl.k){const ss=sl.s,se=sl.e,sw=(se-ss)/4+0.1;
+  for(let i=0;i<4;i++){const pg=pane(sw,8);pg.rotation.y=Math.PI/2;
+   if(state.door==='open')pg.position.set(sl.x-0.21+i*0.14,4,se-sw/2+0.05);
+   else pg.position.set(sl.x+(i%2?0.07:-0.07),4,ss+(i+0.5)*(se-ss)/4);
+   G.main.add(pg)}}
+  // one-story wings (L and U shapes): own walls and floors, flat roof
+  for(const wg of v.wings||[]){
+   const [x0,x1,z0,z1]=wg.box,t=0.5,q=t/2,e=wg.ext;
+   box(G.site,x0-0.4,x1+0.4,-0.5,0,z0-0.4,z1+0.4,'slab');
+   if(e.f)wall(G.main,'x',z0,x0-q,x1+q,0,9,t,e.f,'stucco');
+   if(e.b)wall(G.main,'x',z1,x0-q,x1+q,0,9,t,e.b,'stucco');
+   if(e.l)wall(G.main,'z',x0,z0+q,z1-q,0,9,t,e.l,'stucco');
+   for(const [ax,c,a,b,ops] of wg.int||[])wall(G.main,ax,c,a,b,0,8.6,0.33,ops,'inner');
+   floors(G.main,wg.rooms,0,labels,'main');furn(G.main,wg.furn||[],0);
+   box(G.slab,x0-0.25,x1,9,9.5,z0-0.25,z1+0.25,'stucco');box(G.roof,x0-1.2,x1,9.5,10.6,z0-1.2,z1+1.2,'black');box(G.roof,x0-0.9,x1,10.6,10.75,z0-0.9,z1+0.9,'roof');
+  }
+  if(v.up){
+  // inside stair: 15 risers along the alley wall, black steel stringer and handrail on the open side
+  {const st=v.stair,dir=Math.sign(st.zt-st.zb),n=15,rise=9.5/n,len=Math.abs(st.zt-st.zb),run=len/(n-1);
+   for(let i=1;i<n;i++){const za=st.zb+dir*(i-1)*run,zc=za+dir*run;box(G.main,st.x0,st.x1,i*rise-0.15,i*rise,Math.min(za,zc),Math.max(za,zc),'woodD')}
+   const L=Math.hypot(len,9.5),ang=Math.atan2(9.5,len);
+   for(const [dy,h,w] of [[0,0.9,0.2],[3,0.12,0.12]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,L),M.black);m.position.set(st.x0+0.1,4.75+dy,(st.zb+st.zt)/2);m.rotation.x=-dir*ang;m.castShadow=true;G.main.add(m)}
+   // second-floor slab with an opening over the stair
+   const h0=Math.min(st.zb,st.zt),h1=Math.max(st.zb,st.zt),SL=(a,b,c,d)=>{if(b-a>0.01&&d-c>0.01)box(G.slab,a,b,8.5,9.5,c,d,'stucco')};
+   SL(-0.25,st.x0,-0.25,D+0.25);SL(st.x1,W+0.25,-0.25,D+0.25);SL(st.x0,st.x1,-0.25,h0);SL(st.x0,st.x1,h1,D+0.25)}
+  // upper floor: bedroom and bathroom
+  shell(G.up,W,D,9.5,8,v.uext,'stucco');
+  for(const [ax,c,a,b,ops] of v.uint)wall(G.up,ax,c,a,b,9.5,8,0.33,ops,'inner');
+  floors(G.up,v.urooms,9.5,labels,'up');furn(G.up,v.ufurn,9.5);
+  // ultra-modern flat roof with a deep black fascia
+  box(G.roof,-1.2,W+1.2,17.5,18.3,-1.2,D+1.2,'black');
+  box(G.roof,-0.9,W+0.9,18.3,18.4,-0.9,D+0.9,'roof');
+  }else{
+  // ultra-modern flat roof: thin white ceiling band and a deep black fascia that overhangs on every side
+  box(G.slab,-0.25,W+0.25,9,9.5,-0.25,D+0.25,'stucco');
+  box(G.roof,-1.2,W+1.2,9.5,10.6,-1.2,D+1.2,'black');
+  box(G.roof,-0.9,W+0.9,10.6,10.75,-0.9,D+0.9,'roof');
+  }
+  labels.push({lev:'out',t:'Main entry',s:sl.k?'black front door':'sliding glass wall',p:new THREE.Vector3(sl.x-0.6,9.5,mid)});
+  labels.forEach(l=>{const e=document.createElement('div');e.className='lb';e.innerHTML='<b></b><span></span>';e.firstChild.textContent=l.t;e.lastChild.textContent=l.s;lbl.appendChild(e);l.el=e});
+  lbl.replaceChildren(...labels.map(l=>l.el));
+  applyView(reset);info();
+ }
+ function applyView(reset){
+  const vv=state.view,{W,D}=V[state.v];
+  G.roof.visible=vv==='out'||vv==='office';if(garRoof)garRoof.visible=vv!=='office';G.up.visible=G.slab.visible=vv!=='main';
+  const lot=state.site==='lot';
+  labels.forEach(l=>l.on=lot&&vv==='out'?l.lev==='lot':l.lev===vv);
+  const sb=lot?120:45;Object.assign(sun.shadow.camera,{left:-sb,right:sb,top:sb,bottom:-sb});sun.shadow.camera.updateProjectionMatrix();
+  ctl.maxDistance=lot?320:140;
+  if(reset){
+   const s=Math.max(W,D)*(cam.aspect<1.3?1.45:1.15),L=(x,y,z)=>root.localToWorld(new THREE.Vector3(x+W/2,y,z+D/2));
+   root.updateMatrixWorld();
+   if(vv==='office'){const t=lw(162,11,10);ctl.target.copy(t);cam.position.set(t.x+40,t.y+46,t.z+44)}
+   else if(vv==='out'&&lot){const k=cam.aspect<1.3?1.35:1;ctl.target.set(LOT.cu-82,2,4);cam.position.set(LOT.cu-82+45*k,95*k,120*k)}
+   else if(vv==='out'){cam.position.copy(L(s*1.25,s*0.75,-s*1.35));ctl.target.copy(L(0,8,0))}
+   else{cam.position.copy(L(s*0.45,s*1.5,-s*0.95));ctl.target.copy(L(0,vv==='up'?10:0,0))}
+   ctl.update();
+  }
+  {const t=V[state.v].up;$('w-up').hidden=!t;$('d-open').parentElement.hidden=!V[state.v].ext.l.some(o=>o[4]==='s');$('w-main').textContent=t?'Downstairs':'ADU inside'}
+  for(const [id,k,val] of [...Object.keys(V).map(k=>['v-'+k,'v',k]),['w-out','view','out'],['w-main','view','main'],['w-up','view','up'],['w-office','view','office'],['d-open','door','open'],['d-closed','door','closed'],['s-lot','site','lot'],['s-solo','site','solo'],['c-on','clean',false],['c-off','clean',true]])$(id).setAttribute('aria-pressed',state[k]===val);
+ }
+ function info(){
+  const v=V[state.v],tot=v.main+v.up,pc=n=>(n/1200*100).toFixed(1)+'%',f=n=>n.toLocaleString('en-US');
+  const rows=(t,rs)=>`<tr class="fl"><td>${t}</td><td></td></tr>`+rs.map(r=>`<tr><td>${r[0]}</td><td>${Math.round(r[6]||(r[3]-r[1])*(r[4]-r[2]))} sq ft</td></tr>`).join('');
+  $('info').innerHTML=`<div class="big">${f(tot)} <small>sq ft total</small></div>
+  <p class="sub">${v.label} · ${v.wings?`${v.W} × ${v.D} ft bar plus wing${v.wings.length>1?"s":""}, ${fp(v)} sq ft footprint`:`footprint ${v.W} × ${v.D} ft (${fp(v)} sq ft)`}, ${v.up?'two stories':'one story'}</p>
+  <p>${v.idea}</p>
+  <h2>Ground footprint vs. your saved two-story design</h2>
+  ${[...Object.values(V).map(d=>[d.label,fp(d),d.W+wdep(d),d.D,d===v]),['Saved design (large)',720,24,30,false]].map(([n,a,w,dd,on])=>`<div class="bar"><div><span style="${on?'font-weight:600':''}">${n}</span><span>${a} sq ft · ${(()=>{const d=Object.values(V).find(x=>x.label===n);return d&&d.wings?`${57-4-w}–${57-4-d.W}`:57-4-w})()} ft south yard · ${Math.round(82-(n.startsWith('Saved')?20:LOT.U0)-dd-(n.startsWith('Saved')?3.75:0))} ft to house</span></div><div class="track"><i style="width:${(a/720*100).toFixed(1)}%;background:${on?'var(--acc)':'var(--mute)'}"></i></div></div>`).join('')}
+  <div class="bar"><div><span>Against LA’s 1,200 sq ft cap</span><span>${pc(tot)}</span></div>
+  <div class="track"><i style="width:${pc(v.main)};background:var(--acc)"></i></div></div>
+  <div class="bar"><div><span>Against the 800 sq ft front-yard protection</span><span>${tot<=800?'within':'over'}</span></div><div class="track"><i style="width:${Math.min(100,tot/800*100).toFixed(1)}%;background:${tot<=800?'var(--acc)':'#c0392b'}"></i></div></div>
+  <div class="bar"><div><span>Against the 750 sq ft impact-fee cutoff</span><span>${tot<750?'under':'over'}</span></div><div class="track"><i style="width:${Math.min(100,tot/750*100).toFixed(1)}%;background:${tot<750?'var(--acc)':'#c0392b'}"></i></div></div>
+  ${state.site==='lot'?`<h2>On your lot</h2><ul><li>Your lot is about 57 ft wide along Willis Ave and 150 to 193 ft deep (9,781 sq ft), with the alley along the north side.</li><li>Your house sits about ${LOT.house[0][0]} ft back from the street, so the front yard is roughly 57 × 80 ft.</li><li>The ADU’s street wall sits 4 ft behind the front fence on the 20 ft line, and its north wall sits on the 4 ft line along the alley. The black front door opens onto the south yard (about ${v.wings?`${57-LOT.N-v.W-wdep(v)} ft wide beside the wing${v.wings.length>1?'s':''}, ${57-LOT.N-v.W} ft beside the bar`:`${57-LOT.N-v.W} ft wide`}), leaving about ${Math.round(LOT.house[0][0]-LOT.U0-v.D)} ft between the ADU and your house.</li><li>The garage is 26 ft long from the alley door to the back wall (4 ft longer than before) so a truck fits nose-in, and 20 ft wide, with a 16 ft car door on the alley and a side door facing your house. The office sits on a new second floor over it, about 20 × 26 ft with no bathroom, reached by an outdoor stair along the south side.</li><li>An 8 ft white vinyl fence runs along the alley, rear and south property lines and closes across the 20 ft line in front, with a 4 ft gate just south of the ADU. In front of it are a 2-car driveway on the north side and turf on the south side.</li><li>Your house is drawn with black double front doors up 4 steps onto a small concrete porch, concrete flower beds across the rest of the front with a large flush window centered in each, black roofs, turf across the front yard south of the front steps, 4 × 6 ft concrete slabs with thin white-rock joints everywhere else (including the 8 ft walkway along the north side, the south side and the back), a straight south wall, a raised concrete slab patio with no railing (about 16 × 13 ft) cut into the back south corner, with steps down toward the garage, and a detached garage at the back that runs to the alley property line, with a storage room filling the triangle corner behind it. The sizes are approximate, so a survey will give the real outline.</li></ul>`:''}
+  <h2>Rooms</h2><table><tbody>${v.up?rows('Downstairs',v.rooms)+rows('Upstairs',v.urooms):rows('9 ft ceilings',v.rooms)}</tbody></table>
+  <p class="fine">Room sizes are measured to wall centerlines, so they’re approximate.</p>
+  <h2>Things to know</h2><ul>${[...v.notes,...(v.up?COMMON2:COMMON)].map(n=>`<li>${n}</li>`).join('')}</ul>`;
+ }
+ function size(){const w=vw.clientWidth,h=vw.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(vw);
+ const tmp=new THREE.Vector3();
+ function loop(){
+  requestAnimationFrame(loop);ctl.update();R.render(scene,cam);
+  const w=vw.clientWidth,h=vw.clientHeight;
+  for(const l of labels){
+   if(!l.on){l.el.style.display='none';continue}
+   tmp.copy(l.p);(l.g||root).localToWorld(tmp);tmp.project(cam);
+   if(tmp.z>1){l.el.style.display='none';continue}
+   l.el.style.display='';l.el.style.left=((tmp.x+1)/2*w)+'px';l.el.style.top=((1-tmp.y)/2*h)+'px';
+  }
+ }
+ $('vseg').innerHTML=Object.entries(V).map(([k,d])=>`<button id="v-${k}">${d.label} · ${(d.main+d.up).toLocaleString('en-US')} sq ft</button>`).join('');
+ for(const k in V)$('v-'+k).onclick=()=>{state.v=k;if(!V[k].up&&state.view==='up')state.view='main';build()};
+ $('w-out').onclick=()=>{state.view='out';applyView(true)};
+ $('c-on').onclick=()=>{state.clean=false;lbl.style.display='';$('hint').style.display='';applyView(false)};
+ $('c-off').onclick=()=>{state.clean=true;lbl.style.display='none';$('hint').style.display='none';applyView(false)};
+ if(state.clean){lbl.style.display='none';$('hint').style.display='none'}
+ $('w-up').onclick=()=>{state.view='up';applyView(true)};
+ $('w-main').onclick=()=>{state.view='main';applyView(true)};
+ $('w-office').onclick=()=>{state.view='office';if(state.site!=='lot'){state.site='lot';build()}else applyView(true)};
+ $('d-open').onclick=()=>{state.door='open';build(false)};
+ $('d-closed').onclick=()=>{state.door='closed';build(false)};
+ $('s-lot').onclick=()=>{state.site='lot';build()};
+ $('s-solo').onclick=()=>{state.site='solo';build()};
+ size();build();loop();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>

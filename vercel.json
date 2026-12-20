@@ -35,6 +35,10 @@
       "destination": "/loadout.html"
     },
     {
+      "source": "/aduoptions",
+      "destination": "/aduoptions.html"
+    },
+    {
       "source": "/survey",
       "destination": "/survey.html"
     },
